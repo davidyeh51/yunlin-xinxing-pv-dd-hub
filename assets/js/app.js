@@ -35,6 +35,104 @@
     });
   }
 
+  // 1.5 渲染雙 AI 交叉核實定調卡片
+  function renderCrossAudit() {
+    const el = document.getElementById('crossAuditGrid');
+    if (!el || !DATA.crossAudit) return;
+    const accents = ['card-accent-navy', 'card-accent-emerald', 'card-accent-gold'];
+    el.innerHTML = DATA.crossAudit.map((c, idx) => `
+      <div class="card ${accents[idx % 3]}">
+        <span class="badge badge-navy" style="margin-bottom:0.45rem;">${esc(c.dim)}｜最終採納定調</span>
+        <h3 style="font-size:0.96rem;margin-bottom:0.55rem;">${esc(c.winner)}</h3>
+        <ul style="margin:0;padding-left:1.1rem;font-size:0.82rem;color:#334155;display:flex;flex-direction:column;gap:0.45rem;">
+          ${c.adopted.map(pt => `<li>${esc(pt)}</li>`).join('')}
+        </ul>
+      </div>`).join('');
+  }
+
+  // 1.8 初始化真實開放地圖 ✕ 衛星圖台 (Leaflet + Esri / OSM / NLSC + Google Maps 導航)
+  function initLiveMap() {
+    const mapEl = document.getElementById('liveLeafletMap');
+    if (!mapEl || !window.L || !DATA.geoData) return;
+    const G = DATA.geoData;
+
+    const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, attribution: '衛星影像 © Esri, Maxar'
+    });
+    const osmStd = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '© OpenStreetMap contributors'
+    });
+    const nlscEmap = L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
+      maxZoom: 19, attribution: '© 內政部國土測繪中心 NLSC'
+    });
+
+    const map = L.map(mapEl, {
+      center: [23.7245, 120.1815],
+      zoom: 14,
+      layers: [esriSat]
+    });
+
+    L.control.layers({
+      '🛰 高解析衛星影像 (Esri)': esriSat,
+      '🗺 OpenStreetMap 開放街圖': osmStd,
+      '🇹🇼 國土測繪中心 NLSC 電子地圖': nlscEmap
+    }, null, { collapsed: false }).addTo(map);
+    L.control.scale({ metric: true, imperial: false }).addTo(map);
+
+    const gmapLink = (lat, lon, label) =>
+      `<div style="margin-top:6px;"><a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:700;text-decoration:none;">📍 在 Google Maps 開啟${label || ''} ↗</a></div>`;
+
+    // 1. 碩力光能 271.97 MW (OSM way/102247970 真實外框)
+    L.polygon(G.islandPolygon, {
+      color: '#F59E0B', weight: 2.5, fillColor: '#FDE68A', fillOpacity: 0.22
+    }).addTo(map).bindPopup(`<strong>前案：碩力光能 雲林新興發電廠 (271.968 MW)</strong><br/>OSM way/102247970 真實輪廓｜286-10 &amp; 286-11 (226 ha)<br/>統編 76868305 → 台灣韋能控股(83709487) → 荷蘭商 Vena B.V.${gmapLink(23.727909, 120.160690, '碩力案場')}`);
+
+    // 2. 286-9 北側 13.66 ha 卵塊石堆置區 (WP1-WP4 精算)
+    L.polygon(G.pileNorthPolygon, {
+      color: '#B45309', weight: 2.2, dashArray: '6,4', fillColor: '#F59E0B', fillOpacity: 0.48
+    }).addTo(map).bindPopup(`<strong>286-9 北側 13.66 公頃卵塊石堆置區</strong><br/>依官方附圖三 TWD97 WP1~WP4 精算反推 WGS84<br/>堆置規範：限高 ≤3m、邊坡 &lt;1:1、退縮 ≥5m${gmapLink(23.7330, 120.1654, '堆置區')}`);
+
+    // 3. 286-9 南側 21 ha 招租標的
+    L.polygon(G.leaseSouthPolygon, {
+      color: '#0A1F44', weight: 3, fillColor: '#2563EB', fillOpacity: 0.55
+    }).addTo(map).bindPopup(`<strong>★ 本案招租標的：新興段 286-9 南側 (暫定 21 公頃)</strong><br/>中心點：23.728107°N, 120.164776°E<br/>現況須自費約 6,600 萬搬運 39.5 萬方卵塊石＋2,184 塊消波塊${gmapLink(23.728107, 120.164776, '286-9 基地')}`);
+
+    // 4. 台西變電所 D/S (OSM way/1086362145 實測多邊形)
+    L.polygon(G.taixiDSPolygon, {
+      color: '#DC2626', weight: 3, fillColor: '#EF4444', fillOpacity: 0.55
+    }).addTo(map).bindPopup(`<strong>① 台電 161kV 台西變電所 (D/S)</strong><br/>OSM way/1086362145 實測站址 (23.719598, 120.192476)<br/>直線 2.98 km／規劃路由 3.28 km（與手冊誤差僅 9.8m）｜餘 66 MW${gmapLink(23.719598, 120.192476, '台西 D/S')}`);
+
+    // 5. 三條併網規劃路線
+    L.polyline(G.routes.taixiDS, { color: '#DC2626', weight: 4, dashArray: '8,5' }).addTo(map)
+      .bindPopup('<strong>輸電級路徑（3.28 km）→ 161kV 台西 D/S</strong><br/>南出 389.7m 接中央路東行 2.85km（自建 161kV 站過貴）');
+    L.polyline(G.routes.taiyuan, { color: '#7C3AED', weight: 4.5 }).addTo(map)
+      .bindPopup('<strong>★ 配電方案 2（3.5 km）→ 泰源共同升壓站 22.8kV 側</strong><br/>尚餘約 49 MW、無 20 MW 上限（手冊唯一可研共同站）');
+    L.polyline(G.routes.taiquRS, { color: '#64748B', weight: 3, dashArray: '6,6' }).addTo(map)
+      .bindPopup('<strong>✕ 配電方案 1（11.5 km）→ 台電台區 R/S 22.8kV</strong><br/>上限 20MW、2027年底完工、埋管 >3 年逾 30 個月紅線');
+
+    // 6. 重點標記點
+    const mk = (pt, bg, label) => L.circleMarker([pt.lat, pt.lon], {
+      radius: 8, color: '#FFFFFF', weight: 2, fillColor: bg, fillOpacity: 0.95
+    }).addTo(map).bindPopup(`<strong>${esc(pt.name)}</strong><br/><span style="font-size:12px;color:#334155;">${esc(pt.desc)}</span><br/><code style="font-size:11px;">${pt.lat.toFixed(6)}, ${pt.lon.toFixed(6)}</code>${gmapLink(pt.lat, pt.lon, label)}`);
+
+    mk(G.points.site286_9, '#1D4ED8', ' 286-9');
+    mk(G.points.solixSubstation, '#B45309', '碩力自備站');
+    mk(G.points.bridgeEntry, '#EA580C', '施工便橋');
+    mk(G.points.taixiDS, '#DC2626', '台西 D/S');
+    mk(G.points.taiyuanSub, '#7C3AED', '泰源升壓站');
+    mk(G.points.taiquRS, '#475569', '台區 R/S');
+
+    // 視角切換按鈕
+    document.querySelectorAll('.map-focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.focus;
+        if (mode === 'site') map.setView([23.7275, 120.1630], 15);
+        else if (mode === 'subs') map.setView([23.7205, 120.1810], 14);
+        else map.fitBounds([[23.715, 120.152], [23.739, 120.268]], { padding: [24, 24] });
+      });
+    });
+  }
+
   // 2. 渲染三大盡職調查維度（法律 / 財務 / 技術）
   function renderPillars() {
     const renderCards = (items, containerId) => {
@@ -251,11 +349,13 @@
     const gridM = parseFloat(document.getElementById('inGrid').value);
     const rockM = parseFloat(document.getElementById('inRock').value);
     const renewYrs = parseInt(document.getElementById('inRenew').value, 10);
+    const freeRentEl = document.getElementById('inFreeRent');
+    const free2YrRent = freeRentEl ? freeRentEl.checked : true;
 
     document.getElementById('valMw').textContent = `${mw.toFixed(1)} MWp`;
     document.getElementById('valCppaRatio').textContent = `${Math.round(cppaRatio * 100)}%`;
     document.getElementById('valCppaPrice').textContent = `${cppaPrice.toFixed(2)} 元`;
-    document.getElementById('valRebate').textContent = `${(rebateRate * 100).toFixed(1)}%`;
+    document.getElementById('valRebate').textContent = `${(rebateRate * 100).toFixed(1)}%${rebateRate <= 0.20001 ? ' ⚠ 須超過20%' : ''}`;
     document.getElementById('valGrid').textContent = `${gridM} M ${gridM >= 220 ? '（自建161kV）' : '（泰源22.8kV）'}`;
     document.getElementById('valRock').textContent = `${rockM} M`;
     document.getElementById('valRenew').textContent = renewYrs === 0 ? '0 年（基本 20 年租期）' : `+${renewYrs} 年（合計 ${20 + renewYrs} 年）`;
@@ -289,7 +389,7 @@
       const blendNet = fitRatio * fitPrice + cppaRatio * (cppaPrice - wheelFee);
       const blendGross = fitRatio * fitPrice + cppaRatio * Math.max(cppaPrice, fitPrice);
       const revM = (genMwh * blendNet) / 1000;
-      const rentM = yr <= 2 ? 0 : baseRentM * Math.pow(1 + cpi, yr - 1);
+      const rentM = (free2YrRent && yr <= 2) ? 0 : baseRentM * Math.pow(1 + cpi, yr - 1);
       const rebateM = yr >= 3 ? ((genMwh * blendGross) / 1000) * rebateRate : 0;
       const omM = ((kwp * omPerKw) / 1e6) * (yr <= 2 ? genFactor : 1);
       const insM = epcM * insRate;
@@ -392,6 +492,14 @@
         title: `${n.meeting_code} [${n.category}] ${n.title}`,
         text: `${n.content} ${n.author_name}`,
         url: '#notes'
+      });
+    });
+    (DATA.crossAudit || []).forEach(c => {
+      corpus.push({
+        type: '雙報告定調', badge: 'badge-green',
+        title: `${c.dim}｜${c.winner}`,
+        text: c.adopted.join(' '),
+        url: '#cross-audit'
       });
     });
     return corpus;
@@ -504,11 +612,12 @@
     ['inMw', 'inCppaRatio', 'inCppaPrice', 'inRebate', 'inGrid', 'inRock', 'inRenew'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', runSimulator);
     });
+    document.getElementById('inFreeRent')?.addEventListener('change', runSimulator);
     const presets = {
-      s1: { inMw: 21, inCppaRatio: 30, inCppaPrice: 5.0, inRebate: 20, inGrid: 95, inRock: 66, inRenew: 0 },
-      s3: { inMw: 26, inCppaRatio: 100, inCppaPrice: 5.5, inRebate: 20, inGrid: 105, inRock: 66, inRenew: 0 },
-      s4: { inMw: 26, inCppaRatio: 100, inCppaPrice: 5.5, inRebate: 20, inGrid: 280, inRock: 66, inRenew: 0 },
-      s5: { inMw: 26, inCppaRatio: 100, inCppaPrice: 5.5, inRebate: 25, inGrid: 105, inRock: 66, inRenew: 0 }
+      s1: { inMw: 21, inCppaRatio: 30, inCppaPrice: 5.0, inRebate: 20.1, inGrid: 95, inRock: 66, inRenew: 0 },
+      s3: { inMw: 26, inCppaRatio: 100, inCppaPrice: 5.5, inRebate: 20.1, inGrid: 105, inRock: 66, inRenew: 0 },
+      s4: { inMw: 26, inCppaRatio: 100, inCppaPrice: 5.5, inRebate: 20.1, inGrid: 280, inRock: 66, inRenew: 0 },
+      s5: { inMw: 26, inCppaRatio: 100, inCppaPrice: 5.5, inRebate: 25.0, inGrid: 105, inRock: 66, inRenew: 0 }
     };
     document.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -649,6 +758,8 @@
 
   // 初始化
   mountSVGs();
+  renderCrossAudit();
+  initLiveMap();
   renderPillars();
   renderMeetings();
   renderGates();

@@ -7,64 +7,58 @@
   <rect width="960" height="490" rx="12" fill="#F8FAFC"/>
   <rect x="0" y="0" width="960" height="54" rx="12" fill="#0A1F44"/>
   <rect x="0" y="42" width="960" height="12" fill="#0A1F44"/>
-  <text x="24" y="25" fill="#FDE68A" font-size="11" font-weight="700">專題深潛①｜2025/12/1 新修《環評法》第5條 ×《海岸管理法》× 出租須知第15點</text>
-  <text x="24" y="44" fill="#FFFFFF" font-size="16" font-weight="800">單案未達 40MW/40ha，但「20公尺相鄰累積條款」與「白海豚棲地」構成最大法務不確定性</text>
+  <text x="24" y="25" fill="#FDE68A" font-size="11" font-weight="700">專題深潛①｜園區既有環評套疊 × 2025/12 新修《環評法》第5條 ×《海岸管理法》× 12個月工期衝突</text>
+  <text x="24" y="44" fill="#FFFFFF" font-size="15.5" font-weight="800">園區有既有環評，但「20m相鄰累積＋外線路由＋白海豚棲地」須套疊原核定圖說並取得書面認定</text>
 
-  <!-- 起點節點 -->
-  <rect x="30" y="84" width="210" height="86" rx="10" fill="#0A1F44" stroke="#F59E0B" stroke-width="2"/>
-  <text x="44" y="108" fill="#FDE68A" font-size="11" font-weight="700">標的現況檢核</text>
-  <text x="44" y="128" fill="#FFFFFF" font-size="13" font-weight="800">新興段 286-9 地號</text>
-  <text x="44" y="146" fill="#CBD5E1" font-size="10.5">實租 21 公頃｜21~26 MW</text>
-  <text x="44" y="162" fill="#CBD5E1" font-size="10">離島填海造陸・既已環評園區</text>
+  <rect x="30" y="84" width="210" height="92" rx="10" fill="#0A1F44" stroke="#F59E0B" stroke-width="2"/>
+  <text x="44" y="106" fill="#FDE68A" font-size="11" font-weight="700">必做前置查證（不可推定免辦）</text>
+  <text x="44" y="126" fill="#FFFFFF" font-size="12.5" font-weight="800">286-9＋堆石區＋外線路由</text>
+  <text x="44" y="144" fill="#CBD5E1" font-size="10">全數套疊園區原核定環評圖說</text>
+  <text x="44" y="160" fill="#CBD5E1" font-size="10">實租 21 公頃｜21~26 MW</text>
 
-  <!-- 第一關：單案門檻 -->
   <line x1="240" y1="127" x2="292" y2="127" stroke="#1E4079" stroke-width="2.5" marker-end="url(#arrNavy)"/>
-  <rect x="300" y="80" width="230" height="94" rx="10" fill="#FFFFFF" stroke="#1E4079" stroke-width="2"/>
-  <text x="314" y="102" fill="#1E4079" font-size="11.5" font-weight="800">檢核點 A：新《環評法》第5條</text>
-  <text x="314" y="120" fill="#334155" font-size="10.5">• 一般地面型：≥ 40 MW 或 ≥ 40 ha</text>
-  <text x="314" y="136" fill="#334155" font-size="10.5">• 山坡地/水面型：≥ 10 MW 或 ≥ 5 ha</text>
-  <text x="314" y="152" fill="#DC2626" font-size="10.5" font-weight="800">• 累積條款：20m 內相鄰案場須合併！</text>
-  <text x="314" y="166" fill="#64748B" font-size="9.5">2025/11/14三讀、12/1生效、2026/2修子法</text>
+  <rect x="300" y="78" width="234" height="98" rx="10" fill="#FFFFFF" stroke="#1E4079" stroke-width="2"/>
+  <text x="314" y="100" fill="#1E4079" font-size="11.5" font-weight="800">檢核點 A：新《環評法》第5條</text>
+  <text x="314" y="118" fill="#334155" font-size="10.2">• 一般地面型：≥ 40 MW 或 ≥ 40 ha</text>
+  <text x="314" y="134" fill="#334155" font-size="10.2">• 山坡地/水面型：≥ 10 MW 或 ≥ 5 ha</text>
+  <text x="314" y="150" fill="#DC2626" font-size="10.2" font-weight="800">• 累積條款：20m 內相鄰案場須合併！</text>
+  <text x="314" y="166" fill="#64748B" font-size="9.5">2025/12/1 生效；單憑園區名稱不可判定免辦</text>
 
-  <!-- 分岔上：適用園區豁免 -->
-  <path d="M530,104 L615,104" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrOk)"/>
-  <text x="538" y="96" fill="#059669" font-size="10" font-weight="800">認定標準第49條</text>
+  <path d="M534,104 L615,104" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrOk)"/>
+  <text x="540" y="96" fill="#059669" font-size="9.8" font-weight="800">認定標準第49條</text>
   <rect x="624" y="72" width="310" height="82" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="638" y="94" fill="#065F46" font-size="12" font-weight="800">情境①：獲認定免實施環評（最佳）</text>
-  <text x="638" y="112" fill="#064E3B" font-size="10.5">• 屬既經環評之雲林離島產業園區且無新增污染</text>
-  <text x="638" y="128" fill="#064E3B" font-size="10.5">• 直接進入電業籌設，30 個月內拼併網商轉</text>
-  <text x="638" y="144" fill="#047857" font-size="10" font-weight="700">✓ 須於 12/04 前取得園管局／環境部書面確認</text>
+  <text x="638" y="94" fill="#065F46" font-size="12" font-weight="800">情境①：獲書面認定免環評（最佳）</text>
+  <text x="638" y="112" fill="#064E3B" font-size="10.2">• 確認原園區環評涵蓋 286-9、搬石與外線</text>
+  <text x="638" y="128" fill="#064E3B" font-size="10.2">• 直接進入電業籌設，全力拼 30 個月併網</text>
+  <text x="638" y="144" fill="#047857" font-size="10" font-weight="700">✓ 須於 12/09 前取得主管機關書面意見</text>
 
-  <!-- 分岔下：觸發環評 -->
-  <path d="M530,150 L575,150 L575,216 L615,216" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrDanger)"/>
-  <text x="535" y="196" fill="#DC2626" font-size="10" font-weight="800">合併286-10/11</text>
+  <path d="M534,150 L575,150 L575,216 L615,216" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrDanger)"/>
+  <text x="536" y="196" fill="#DC2626" font-size="9.8" font-weight="800">合併286-10/11</text>
   <rect x="624" y="170" width="310" height="106" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
-  <text x="638" y="192" fill="#991B1B" font-size="12" font-weight="800">情境②：觸發環評或環差審查（高風險）</text>
-  <text x="638" y="210" fill="#7F1D1D" font-size="10.5">• 286-9 與碩力 226ha 零距離緊鄰 → 合計247ha</text>
-  <text x="638" y="226" fill="#7F1D1D" font-size="10.5">• 須知第15點：簽約 1 年內須完成遞件審查</text>
-  <text x="638" y="242" fill="#7F1D1D" font-size="10.5">• 環評耗時 12~24 個月，資金與履約風險大增</text>
-  <text x="638" y="258" fill="#B91C1C" font-size="10" font-weight="700">⚠ 若終止租約，承租人須承諾主動撤回環評案</text>
+  <text x="638" y="191" fill="#991B1B" font-size="12" font-weight="800">情境②：觸發環評／環差（工期衝突！）</text>
+  <text x="638" y="209" fill="#7F1D1D" font-size="10.2">• 286-9 與碩力 226ha 零距離緊鄰 → 合計247ha</text>
+  <text x="638" y="225" fill="#7F1D1D" font-size="10.2">• 須知15點「簽約1年內遞件」直接衝撞須知13點</text>
+  <text x="638" y="241" fill="#7F1D1D" font-size="10.2">  「決標12個月取施工許可」與30個月併網紅線！</text>
+  <text x="638" y="258" fill="#B91C1C" font-size="9.8" font-weight="700">⚠ 終止租約時，承租人須承諾主動撤回環評案</text>
 
-  <!-- 第二關：海岸管理法與白海豚 -->
-  <path d="M135,170 L135,332 L292,332" fill="none" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrNavy)"/>
+  <path d="M135,176 L135,332 L292,332" fill="none" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrNavy)"/>
   <rect x="300" y="282" width="278" height="102" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
   <text x="314" y="304" fill="#92400E" font-size="11.5" font-weight="800">檢核點 B：《海岸管理法》與生態敏感</text>
-  <text x="314" y="322" fill="#78350F" font-size="10.5">• 附表12 明列須檢視「一級海岸保護區以外</text>
-  <text x="314" y="337" fill="#78350F" font-size="10.5">  特定區位利用管理辦法」開發許可</text>
-  <text x="314" y="353" fill="#B45309" font-size="10.5" font-weight="800">• 附錄四地圖標示北側緊鄰「中華白海豚</text>
-  <text x="314" y="368" fill="#B45309" font-size="10.5" font-weight="800">  野生動物重要棲息環境」</text>
+  <text x="314" y="322" fill="#78350F" font-size="10.2">• 附表12 明列須檢視「一級海岸保護區以外</text>
+  <text x="314" y="337" fill="#78350F" font-size="10.2">  特定區位利用管理辦法」開發許可</text>
+  <text x="314" y="353" fill="#B45309" font-size="10.2" font-weight="800">• 附錄四地圖標示北側緊鄰「中華白海豚</text>
+  <text x="314" y="368" fill="#B45309" font-size="10.2" font-weight="800">  野生動物重要棲息環境」</text>
 
   <line x1="578" y1="332" x2="615" y2="332" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrNavy)"/>
   <rect x="624" y="290" width="310" height="94" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
-  <text x="638" y="312" fill="#92400E" font-size="12" font-weight="800">海岸特定區位許可連動契約條款</text>
-  <text x="638" y="330" fill="#334155" font-size="10.5">• 若須申請：須於簽約起 1 年內完成遞件</text>
-  <text x="638" y="346" fill="#334155" font-size="10.5">• 優惠起算緩衝：可改自審查通過日起 3 年內</text>
-  <text x="638" y="362" fill="#334155" font-size="10.5">  取得電業執照，仍享前 2 年免租金優惠</text>
-  <text x="638" y="376" fill="#B45309" font-size="9.5" font-weight="700">★ 惟須先釐清是否適用既成填海園區之豁免條件</text>
+  <text x="638" y="312" fill="#92400E" font-size="12" font-weight="800">三日期排程比對與 2 年免租緩衝</text>
+  <text x="638" y="330" fill="#334155" font-size="10.2">• 須於排程逐項標明：遞件／審查通過／施工許可</text>
+  <text x="638" y="346" fill="#334155" font-size="10.2">• 2 年免租可改自審查通過日起 3 年內取執照</text>
+  <text x="638" y="362" fill="#334155" font-size="10.2">• 惟期間租金與搬石/外線資金占用風險大增</text>
+  <text x="638" y="376" fill="#B45309" font-size="9.5" font-weight="700">★ 應確認外線經台西陸域是否另觸發海岸或水保許可</text>
 
-  <!-- 底部行動結論條 -->
   <rect x="30" y="406" width="904" height="66" rx="10" fill="#0A1F44"/>
-  <text x="48" y="431" fill="#FDE68A" font-size="12" font-weight="800">麥肯錫法務 DD 關鍵結論（So What?）</text>
-  <text x="48" y="453" fill="#FFFFFF" font-size="11.5">本案契約第 9 條與第 14 條已將「環評／海岸許可」風險完全轉嫁予承租人（自費辦理、逾期沒收 2 年預繳租金＋ 6 個月擔保金）。</text>
-  <text x="48" y="467" fill="#CBD5E1" font-size="10.5">建議將「取得園管局／環境部對 286-9 免環評與免海岸許可書面釋疑」列為 12/11 IC 審查之硬性否決門檻（Gate 2）。</text>
+  <text x="48" y="431" fill="#FDE68A" font-size="12" font-weight="800">雙報告交叉驗證定調（So What?）</text>
+  <text x="48" y="452" fill="#FFFFFF" font-size="11.2">不得以「既有工業區」或「僅21公頃」推定免辦環評；契約第 9、14 條已將風險全轉嫁承租人。</text>
+  <text x="48" y="466" fill="#CBD5E1" font-size="10.2">決策前必須完成「原核定圖說＋286-9＋外線套疊」並取得主管機關書面認定（Gate 2 一票否決門檻）。</text>
 </svg>

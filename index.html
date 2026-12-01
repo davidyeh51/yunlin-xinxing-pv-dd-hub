@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>雲林新興區東二區 286-9 太陽光電招租案｜投資盡職調查・決策暨行動方案追蹤平台</title>
   <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
 <body>
   <!-- 頂部導覽列 -->
@@ -21,12 +23,13 @@
 
       <nav class="nav-links" aria-label="主導覽">
         <a href="#meetings">會議簡報</a>
+        <a href="#cross-audit">雙報告定調</a>
+        <a href="#gis-map">真實地圖</a>
         <a href="#special-dd">三大專題</a>
         <a href="#pillars">法財技 DD</a>
         <a href="#simulator">IRR 試算</a>
         <a href="#gates">決策關卡</a>
         <a href="#actions">行動追蹤</a>
-        <a href="#notes">團隊紀要</a>
       </nav>
 
       <div class="topbar-actions">
@@ -111,6 +114,55 @@
         <button id="openAddMeetingBtn" class="btn btn-primary btn-sm">＋ 擴充新增會議簡報</button>
       </div>
       <div id="meetingsGrid" class="grid-3"></div>
+    </section>
+
+    <!-- 區塊 1.5：雙 AI 盡職調查交叉核實與最正確定調 -->
+    <section id="cross-audit" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">DUAL-AI CROSS-VERIFICATION｜法律・技術・財務交叉核實與採納定調</div>
+          <h2 class="section-title">兩份盡職調查報告對比裁決：取優融合後的「最正確實證標準」（v2.0）</h2>
+        </div>
+        <span class="badge badge-navy">已逐條核對 103 頁核定版出租手冊、商工登記與 OSM 實測座標</span>
+      </div>
+      <div id="crossAuditGrid" class="grid-3"></div>
+    </section>
+
+    <!-- 區塊 1.8：真實開放地圖 ✕ 衛星圖台 ✕ Google Maps 導航 -->
+    <section id="gis-map" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">LIVE OPEN MAP &amp; SATELLITE GIS｜OpenStreetMap ✕ Esri 衛星 ✕ 國土測繪 NLSC ✕ Google Maps</div>
+          <h2 class="section-title">真實地理互動圖台（精準套疊 286-9、WP1~WP4 堆石區、碩力案場與三大升壓站）</h2>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a href="https://www.google.com/maps/search/?api=1&query=23.728107,120.164776" target="_blank" rel="noopener" class="btn btn-gold btn-sm">📍 Google Maps 開啟 286-9 基地</a>
+          <a href="https://www.google.com/maps/dir/23.728107,120.164776/23.719598,120.192476" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🗺 Google Maps 導航至台西 D/S (3.28km)</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=23.720450,120.195100" target="_blank" rel="noopener" class="btn btn-outline btn-sm">⚡ Google Maps 檢視泰源站區位 (3.5km)</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0.9rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm map-focus-btn" data-focus="all">🌏 全域總覽（含台區 R/S）</button>
+            <button class="btn btn-outline btn-sm map-focus-btn" data-focus="site">📍 聚焦 286-9 與碩力島</button>
+            <button class="btn btn-outline btn-sm map-focus-btn" data-focus="subs">⚡ 聚焦台西 D/S 與泰源站</button>
+          </div>
+          <div style="font-size:0.76rem;color:#475569;">
+            右上角可切換「<strong>高解析衛星影像 / OpenStreetMap / 國土測繪中心 NLSC</strong>」底圖；點擊多邊形與標記可查看座標與 Google Maps 連結。
+          </div>
+        </div>
+        <div id="liveLeafletMap" style="height:490px;width:100%;border-radius:10px;border:1px solid #CBD5E1;z-index:1;"></div>
+        <div style="display:flex;gap:0.9rem;flex-wrap:wrap;margin-top:0.7rem;font-size:0.77rem;color:#334155;">
+          <span><strong style="color:#1D4ED8;">■ 藍區</strong>：本案 286-9 南側 21 ha</span>
+          <span><strong style="color:#B45309;">■ 橘區</strong>：286-9 北側 13.66 ha 卵塊石堆置 (WP1~WP4 精算)</span>
+          <span><strong style="color:#D97706;">■ 黃框</strong>：前案碩力光能 271.97 MW (OSM way/102247970)</span>
+          <span><strong style="color:#DC2626;">━━ 紅線</strong>：台西 D/S 3.28km (OSM 實測誤差 9.8m)</span>
+          <span><strong style="color:#7C3AED;">━━ 紫線</strong>：泰源共同升壓站 3.5km</span>
+          <span><strong style="color:#64748B;">- - 灰線</strong>：台區 R/S 11.5km (高風險)</span>
+        </div>
+      </div>
     </section>
 
     <!-- 區塊 2：三大指定核心專題深潛（含原創重繪 SVG） -->
@@ -283,8 +335,8 @@
               <input type="range" id="inCppaPrice" min="4.5" max="6.2" step="0.1" value="5.5" />
             </div>
             <div class="range-row">
-              <label><span>第三階段競標回饋金比率（底價 20%）</span><span class="mono" id="valRebate">20.0%</span></label>
-              <input type="range" id="inRebate" min="20" max="30" step="0.5" value="20" />
+              <label><span>第三階段競標回饋金比率（手冊決標須 &gt;20%）</span><span class="mono" id="valRebate">20.1%</span></label>
+              <input type="range" id="inRebate" min="20" max="30" step="0.1" value="20.1" />
             </div>
             <div class="range-row">
               <label><span>併網與升壓站 CAPEX（NT$ 百萬）</span><span class="mono" id="valGrid">105 M（泰源22.8kV）</span></label>
@@ -294,9 +346,15 @@
               <label><span>卵塊石搬運特殊成本（NT$ 百萬）</span><span class="mono" id="valRock">66 M</span></label>
               <input type="range" id="inRock" min="50" max="90" step="2" value="66" />
             </div>
-            <div class="range-row" style="margin-bottom:0;">
+            <div class="range-row">
               <label><span>租期屆滿後續租年數（選擇權：0~5 年）</span><span class="mono" id="valRenew">0 年（基本 20 年租期）</span></label>
               <input type="range" id="inRenew" min="0" max="5" step="1" value="0" />
+            </div>
+            <div class="range-row" style="margin-bottom:0;background:#FFFBEB;border:1px solid #FCD34D;border-radius:8px;padding:0.5rem 0.7rem;">
+              <label style="margin:0;align-items:center;cursor:pointer;">
+                <span>是否如期取得「前 2 年免租金優惠」（3 年內取電業執照）</span>
+                <input type="checkbox" id="inFreeRent" checked style="width:18px;height:18px;accent-color:#059669;" />
+              </label>
             </div>
           </div>
 

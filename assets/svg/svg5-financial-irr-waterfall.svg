@@ -1,87 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="20年財務DCF五大情境IRR與政府抽成壓力測試圖">
-  <rect width="960" height="500" rx="12" fill="#F8FAFC"/>
-  <rect x="0" y="0" width="960" height="54" rx="12" fill="#0A1F44"/>
-  <rect x="0" y="42" width="960" height="12" fill="#0A1F44"/>
-  <text x="24" y="25" fill="#FDE68A" font-size="11" font-weight="700">財務 DD 壓力測試｜20年租期（前2年建置免租、後18年售電與回饋金）</text>
-  <text x="24" y="44" fill="#FFFFFF" font-size="16" font-weight="800">官方 21MW+FIT 基準案呈負報酬 (-1.35%)；唯 26MW+100%高價CPPA+泰源併網方能轉正</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" role="img" aria-label="20年財務DCF五大情境IRR與政府抽成壓力測試圖">
+  <rect width="960" height="510" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="960" height="56" rx="12" fill="#0A1F44"/>
+  <rect x="0" y="44" width="960" height="12" fill="#0A1F44"/>
+  <text x="24" y="24" fill="#FDE68A" font-size="11" font-weight="700">財務 DD 初步壓力測試模型（Indicative Model）｜須知第24點有效標須「超過 20%」底價</text>
+  <text x="24" y="45" fill="#FFFFFF" font-size="15.5" font-weight="800">官方 21MW+FIT 基準案呈負報酬 (-1.35%)；若可承受回饋率 ≤20%，即無符合決標之報價空間</text>
 
-  <!-- 左圖：營收流向拆解（情境一 vs 情境三） -->
-  <rect x="24" y="72" width="380" height="404" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- 左圖：營收流向拆解 -->
+  <rect x="24" y="72" width="380" height="414" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="42" y="98" fill="#0A1F44" font-size="13" font-weight="800">第3年營運營收分配（為何基準案失血？）</text>
-  <text x="42" y="115" fill="#64748B" font-size="10">政府三層抽成（土地租金＋海堤費＋≥20%回饋金）佔總營收 31%~37%</text>
+  <text x="42" y="115" fill="#64748B" font-size="10">政府三層抽成（土地租金＋海堤費＋&gt;20%回饋金）佔總營收 31%~37%</text>
 
-  <!-- 堆疊長條 1: 情境一 (120.9M) -->
-  <text x="42" y="144" fill="#991B1B" font-size="11.5" font-weight="800">情境一：21MW (70% FIT + 30% CPPA)｜年營收 1.21 億</text>
+  <text x="42" y="144" fill="#991B1B" font-size="11.2" font-weight="800">S1：21MW (70% FIT + 30% CPPA)｜年營收 1.21 億</text>
   <rect x="42" y="154" width="340" height="34" rx="6" fill="#E2E8F0"/>
-  <!-- 回饋金 20% = 68px -->
   <rect x="42" y="154" width="68" height="34" rx="6" fill="#DC2626"/>
-  <text x="50" y="175" fill="#FFFFFF" font-size="9.5" font-weight="700">回饋 20%</text>
-  <!-- 租金+海堤 16.9% = 57px -->
+  <text x="49" y="175" fill="#FFFFFF" font-size="9.2" font-weight="700">回饋&gt;20%</text>
   <rect x="110" y="154" width="58" height="34" fill="#F59E0B"/>
-  <text x="115" y="175" fill="#0A1F44" font-size="9.5" font-weight="700">租16.9%</text>
-  <!-- O&M+保險 15.4% = 52px -->
+  <text x="115" y="175" fill="#0A1F44" font-size="9.2" font-weight="700">租16.9%</text>
   <rect x="168" y="154" width="52" height="34" fill="#64748B"/>
   <text x="174" y="175" fill="#FFFFFF" font-size="9" font-weight="700">維運15%</text>
-  <!-- EBITDA 47.7% = 162px -->
   <rect x="220" y="154" width="162" height="34" rx="4" fill="#94A3B8"/>
-  <text x="234" y="175" fill="#FFFFFF" font-size="10" font-weight="800">EBITDA 5,770萬 (DSCR 0.94x✕)</text>
+  <text x="230" y="175" fill="#FFFFFF" font-size="9.8" font-weight="800">EBITDA 5,770萬 (DSCR 0.94x✕)</text>
 
-  <!-- 堆疊長條 2: 情境三 (201.7M) -->
-  <text x="42" y="220" fill="#065F46" font-size="11.5" font-weight="800">情境三：26MW (100% CPPA 5.5元)｜年營收 2.02 億</text>
-  <rect x="42" y="230" width="340" height="34" rx="6" fill="#E2E8F0"/>
-  <rect x="42" y="230" width="70" height="34" rx="6" fill="#DC2626"/>
-  <text x="50" y="251" fill="#FFFFFF" font-size="9.5" font-weight="700">回饋 20.6%</text>
-  <rect x="112" y="230" width="34" height="34" fill="#F59E0B"/>
-  <text x="115" y="251" fill="#0A1F44" font-size="9" font-weight="700">租10%</text>
-  <rect x="146" y="230" width="36" height="34" fill="#64748B"/>
-  <text x="149" y="251" fill="#FFFFFF" font-size="9" font-weight="700">維11%</text>
-  <rect x="182" y="230" width="200" height="34" rx="4" fill="#059669"/>
-  <text x="196" y="251" fill="#FFFFFF" font-size="10" font-weight="800">EBITDA 1.19億 (DSCR 1.64x✓)</text>
+  <text x="42" y="218" fill="#065F46" font-size="11.2" font-weight="800">S3：26MW (100% CPPA 5.5元)｜年營收 2.02 億</text>
+  <rect x="42" y="228" width="340" height="34" rx="6" fill="#E2E8F0"/>
+  <rect x="42" y="228" width="70" height="34" rx="6" fill="#DC2626"/>
+  <text x="49" y="249" fill="#FFFFFF" font-size="9.2" font-weight="700">回饋 20.6%</text>
+  <rect x="112" y="228" width="34" height="34" fill="#F59E0B"/>
+  <text x="115" y="249" fill="#0A1F44" font-size="9" font-weight="700">租10%</text>
+  <rect x="146" y="228" width="36" height="34" fill="#64748B"/>
+  <text x="149" y="249" fill="#FFFFFF" font-size="9" font-weight="700">維11%</text>
+  <rect x="182" y="228" width="200" height="34" rx="4" fill="#059669"/>
+  <text x="196" y="249" fill="#FFFFFF" font-size="9.8" font-weight="800">EBITDA 1.19億 (DSCR 1.64x✓)</text>
 
-  <!-- 20年累計現金流出彙總卡 -->
-  <rect x="42" y="286" width="340" height="172" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="56" y="308" fill="#0A1F44" font-size="11.5" font-weight="800">初期必備資金與 20 年法定抽成（未稅基準）</text>
-  <line x1="56" y1="316" x2="368" y2="316" stroke="#E2E8F0"/>
-  <text x="56" y="336" fill="#334155" font-size="10.5">• 3% 投標保證金 (12/17 前繳)</text>
-  <text x="366" y="336" text-anchor="end" fill="#0A1F44" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">NT$ 53.7 萬</text>
-  <text x="56" y="356" fill="#334155" font-size="10.5">• 簽約擔保金 (6 個月租金)</text>
-  <text x="366" y="356" text-anchor="end" fill="#0A1F44" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">NT$ 894.6 萬</text>
-  <text x="56" y="376" fill="#334155" font-size="10.5">• 簽約預繳 2 年租金 (含5%稅)</text>
-  <text x="366" y="376" text-anchor="end" fill="#0A1F44" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">NT$ 3,757.3 萬</text>
-  <text x="56" y="396" fill="#B45309" font-size="10.5" font-weight="700">• 卵塊石＋消波塊搬運特殊成本</text>
-  <text x="366" y="396" text-anchor="end" fill="#B45309" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace">NT$ 6,600+ 萬</text>
-  <text x="56" y="416" fill="#DC2626" font-size="10.5" font-weight="700">• 20年土地租金 (CPI 2% 計)</text>
-  <text x="366" y="416" text-anchor="end" fill="#DC2626" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace">NT$ 3.99 億元</text>
-  <text x="56" y="436" fill="#DC2626" font-size="10.5" font-weight="700">• 18年電價回饋金 (20%底價)</text>
-  <text x="366" y="436" text-anchor="end" fill="#DC2626" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace">NT$ 4.18~7.09 億</text>
+  <rect x="42" y="280" width="340" height="190" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="56" y="301" fill="#0A1F44" font-size="11.2" font-weight="800">款項性質嚴格分列（保證金 vs 可退預繳 vs CAPEX）</text>
+  <line x1="56" y1="309" x2="368" y2="309" stroke="#E2E8F0"/>
+  <text x="56" y="328" fill="#334155" font-size="10">• 申請保證金 (3%・得標簽約抵充)</text>
+  <text x="366" y="328" text-anchor="end" fill="#0A1F44" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">NT$ 53.7 萬</text>
+  <text x="56" y="346" fill="#334155" font-size="10">• 6 個月擔保金 (期滿無違約無息退還)</text>
+  <text x="366" y="346" text-anchor="end" fill="#0A1F44" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">NT$ 894.6 萬</text>
+  <text x="56" y="364" fill="#334155" font-size="10">• 預繳 2 年租金 (3年取照可抵/退・含稅)</text>
+  <text x="366" y="364" text-anchor="end" fill="#0A1F44" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">NT$ 3,757.3 萬</text>
+  <text x="56" y="382" fill="#B45309" font-size="10" font-weight="700">• 卵塊石搬運 (不可退 CAPEX・依實結算)</text>
+  <text x="366" y="382" text-anchor="end" fill="#B45309" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">NT$ 6,600+ 萬</text>
+  <text x="56" y="400" fill="#DC2626" font-size="10" font-weight="700">• 20年土地租金 (CPI 2% 計)＋海堤費</text>
+  <text x="366" y="400" text-anchor="end" fill="#DC2626" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">NT$ 4.30 億元</text>
+  <text x="56" y="418" fill="#DC2626" font-size="10" font-weight="700">• 18年電價回饋金 (&gt;20%底價起)</text>
+  <text x="366" y="418" text-anchor="end" fill="#DC2626" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">NT$ 4.18~7.09 億</text>
+  <text x="56" y="440" fill="#991B1B" font-size="9.5" font-weight="700">⚠ 轉供價若低於FIT(3.7139元)，回饋仍按FIT計收！</text>
+  <text x="56" y="456" fill="#475569" font-size="9.2">★ 正式定價前仍須以實測工程/泰源/CPPA報價覆核</text>
 
-  <!-- 右圖：五大情境 Equity IRR & Project IRR 橫向柱狀比較 -->
-  <rect x="420" y="72" width="516" height="404" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- 右圖：五大情境 IRR -->
+  <rect x="420" y="72" width="516" height="414" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="438" y="98" fill="#0A1F44" font-size="13" font-weight="800">五大情境無槓桿 Project IRR 與槓桿 Equity IRR (70% LTV)</text>
-  <text x="438" y="115" fill="#64748B" font-size="10">基準假設：C5 EPC 4.15~4.3萬/kWp、搬石 6,600 萬、債息 2.8% / 15年、年衰減 0.55%</text>
+  <text x="438" y="115" fill="#64748B" font-size="10">※ 屬初步壓力測試推估：EPC 4.15~4.3萬/kWp、搬石 6,600 萬、債息 2.8% / 15年、年衰減 0.55%</text>
 
-  <!-- 圖例 -->
   <rect x="640" y="126" width="12" height="12" rx="2" fill="#1D4ED8"/>
   <text x="657" y="136" fill="#334155" font-size="10" font-weight="700">Project IRR (無槓桿)</text>
   <rect x="782" y="126" width="12" height="12" rx="2" fill="#059669"/>
   <text x="799" y="136" fill="#334155" font-size="10" font-weight="700">Equity IRR (70%融資)</text>
 
-  <!-- 零軸線 x=625 -->
-  <line x1="625" y1="150" x2="625" y2="418" stroke="#0A1F44" stroke-width="1.5"/>
-  <text x="625" y="434" text-anchor="middle" fill="#0A1F44" font-size="10" font-weight="700">0%</text>
-  <!-- 目標門檻線 8% (scale: 1% = 22px -> 8% = +176px => 801) -->
-  <line x1="801" y1="150" x2="801" y2="418" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="801" y="434" text-anchor="middle" fill="#B45309" font-size="10" font-weight="800">8% 門檻</text>
+  <line x1="625" y1="150" x2="625" y2="424" stroke="#0A1F44" stroke-width="1.5"/>
+  <text x="625" y="440" text-anchor="middle" fill="#0A1F44" font-size="10" font-weight="700">0%</text>
+  <line x1="801" y1="150" x2="801" y2="424" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="801" y="440" text-anchor="middle" fill="#B45309" font-size="10" font-weight="800">8% 門檻</text>
 
-  <!-- 情境一: PIRR -1.35% (-30px), EIRR -9.44% (capped -120px) -->
   <text x="438" y="172" fill="#991B1B" font-size="11" font-weight="800">S1 官方基準</text>
-  <text x="438" y="186" fill="#64748B" font-size="9.5">21MW・70%FIT・20%回饋</text>
+  <text x="438" y="186" fill="#64748B" font-size="9.5">21MW・70%FIT・20.1%回饋</text>
   <rect x="595" y="160" width="30" height="13" rx="2" fill="#EF4444"/>
   <text x="589" y="171" text-anchor="end" fill="#DC2626" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">-1.35%</text>
   <rect x="515" y="176" width="110" height="13" rx="2" fill="#991B1B"/>
   <text x="509" y="187" text-anchor="end" fill="#991B1B" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">-9.44%</text>
 
-  <!-- 情境二: PIRR 2.02% (+44px), EIRR 1.67% (+37px) -->
   <text x="438" y="226" fill="#0A1F44" font-size="11" font-weight="800">S2 全綠電 21MW</text>
   <text x="438" y="240" fill="#64748B" font-size="9.5">21MW・100%CPPA 5.3元</text>
   <rect x="625" y="214" width="44" height="13" rx="2" fill="#1D4ED8"/>
@@ -89,7 +79,6 @@
   <rect x="625" y="230" width="37" height="13" rx="2" fill="#D97706"/>
   <text x="668" y="241" fill="#B45309" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">+1.67% (DSCR 1.35x)</text>
 
-  <!-- 情境三: PIRR 3.85% (+85px), EIRR 6.77% (+149px) -->
   <rect x="432" y="262" width="490" height="48" rx="6" fill="#ECFDF5"/>
   <text x="438" y="280" fill="#065F46" font-size="11" font-weight="800">S3 高密優化 ★</text>
   <text x="438" y="294" fill="#047857" font-size="9.5">26MW・CPPA 5.5元・泰源</text>
@@ -98,7 +87,6 @@
   <rect x="625" y="285" width="149" height="13" rx="2" fill="#059669"/>
   <text x="780" y="296" fill="#065F46" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">+6.77% (續租可&gt;8.5%)</text>
 
-  <!-- 情境四: PIRR 2.52% (+55px), EIRR 3.10% (+68px) -->
   <text x="438" y="336" fill="#0A1F44" font-size="11" font-weight="800">S4 自建 161kV</text>
   <text x="438" y="350" fill="#64748B" font-size="9.5">26MW・併台西D/S (+1.75億)</text>
   <rect x="625" y="324" width="55" height="13" rx="2" fill="#1D4ED8"/>
@@ -106,7 +94,6 @@
   <rect x="625" y="340" width="68" height="13" rx="2" fill="#F59E0B"/>
   <text x="699" y="351" fill="#B45309" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">+3.10% (CAPEX過高)</text>
 
-  <!-- 情境五: PIRR 3.03% (+67px), EIRR 4.55% (+100px) -->
   <text x="438" y="390" fill="#0A1F44" font-size="11" font-weight="800">S5 競標25%壓力</text>
   <text x="438" y="404" fill="#64748B" font-size="9.5">26MW・回饋金拉高至25%</text>
   <rect x="625" y="378" width="67" height="13" rx="2" fill="#1D4ED8"/>
@@ -114,5 +101,5 @@
   <rect x="625" y="394" width="100" height="13" rx="2" fill="#F59E0B"/>
   <text x="731" y="405" fill="#B45309" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">+4.55% (少賺1.77億)</text>
 
-  <text x="438" y="462" fill="#0A1F44" font-size="10.5" font-weight="800">★ 投資紀律鐵律：回饋金每加碼 1%，20年現金流少 3,550 萬；絕對禁出逾 21.5% 標價！</text>
+  <text x="438" y="468" fill="#0A1F44" font-size="10.2" font-weight="800">★ 停止條件：若喪失2年免租(-3,578萬)或可承受回饋率 ≤20%，立即啟動 No-Go！</text>
 </svg>

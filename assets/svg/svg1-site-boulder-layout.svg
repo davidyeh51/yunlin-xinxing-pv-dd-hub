@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="雲林離島工業區新興區東二區坵塊劃分與卵塊石搬運配置圖">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" role="img" aria-label="雲林離島工業區新興區東二區真實地理座標坵塊劃分與卵塊石搬運配置圖">
   <defs>
     <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#DBEAFE"/>
@@ -10,109 +10,143 @@
     <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,1 L9,5 L0,9 z" fill="#D97706"/>
     </marker>
-    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,1 L9,5 L0,9 z" fill="#DC2626"/>
-    </marker>
   </defs>
-  <rect width="960" height="520" rx="12" fill="#F8FAFC"/>
-  <!-- 標題列 -->
-  <rect x="0" y="0" width="960" height="54" rx="12" fill="#0A1F44"/>
-  <rect x="0" y="42" width="960" height="12" fill="#0A1F44"/>
-  <text x="24" y="25" fill="#FDE68A" font-size="11" font-weight="700" font-family="Noto Sans TC, sans-serif">重繪自官方附圖1 &amp; 附圖3｜空間幾何與土方搬運剖析</text>
-  <text x="24" y="44" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Noto Sans TC, sans-serif">286-9 地號須先自費 6,600 萬元搬空 39.5 萬方卵塊石至北側，始得釋出 21 公頃光電用地</text>
+  <rect width="960" height="530" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="960" height="56" rx="12" fill="#0A1F44"/>
+  <rect x="0" y="44" width="960" height="12" fill="#0A1F44"/>
+  <text x="24" y="24" fill="#FDE68A" font-size="11" font-weight="700" font-family="Noto Sans TC, sans-serif">v2.0 真實地理座標校正｜對齊 OSM way/102247970 與官方 TWD97 WP1~WP4 (正北朝上)</text>
+  <text x="24" y="45" fill="#FFFFFF" font-size="15.5" font-weight="800" font-family="Noto Sans TC, sans-serif">286-9 (23.7281°N, 120.1648°E) 須先自費 6,600 萬搬空 39.5 萬方卵塊石至北側，始得釋出 21 公頃</text>
 
-  <!-- 背景海域與水道 -->
-  <rect x="24" y="72" width="600" height="422" rx="10" fill="url(#seaGrad)" stroke="#93C5FD" stroke-width="1.5"/>
-  <text x="58" y="102" fill="#1E40AF" font-size="12" font-weight="700" font-family="Noto Sans TC, sans-serif">台灣海峽（西側外海）</text>
-  <text x="546" y="220" fill="#1E40AF" font-size="14" font-weight="800" font-family="Noto Sans TC, sans-serif" writing-mode="tb">新興水道</text>
+  <!-- 背景海域與真實經緯度格網 -->
+  <rect x="24" y="72" width="600" height="434" rx="10" fill="url(#seaGrad)" stroke="#93C5FD" stroke-width="1.5"/>
+  <!-- 經緯度格線 -->
+  <g stroke="#93C5FD" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.8">
+    <line x1="24" y1="130" x2="624" y2="130"/>
+    <line x1="24" y1="240" x2="624" y2="240"/>
+    <line x1="24" y1="350" x2="624" y2="350"/>
+    <line x1="24" y1="455" x2="624" y2="455"/>
+    <line x1="150" y1="72" x2="150" y2="506"/>
+    <line x1="330" y1="72" x2="330" y2="506"/>
+    <line x1="510" y1="72" x2="510" y2="506"/>
+  </g>
+  <g fill="#1E40AF" font-size="9" font-family="JetBrains Mono, monospace" opacity="0.85">
+    <text x="30" y="127">23.738°N</text><text x="30" y="237">23.732°N</text><text x="30" y="347">23.726°N</text><text x="30" y="452">23.720°N</text>
+    <text x="154" y="500">120.155°E</text><text x="334" y="500">120.162°E</text><text x="514" y="500">120.169°E</text>
+  </g>
+
+  <!-- 指北針與比例尺 -->
+  <g transform="translate(56, 100)">
+    <circle cx="0" cy="0" r="16" fill="#FFFFFF" stroke="#0A1F44" stroke-width="1.5"/>
+    <polygon points="0,-12 4,3 0,0 -4,3" fill="#DC2626"/>
+    <polygon points="0,12 4,3 0,0 -4,3" fill="#0A1F44"/>
+    <text x="0" y="-18" text-anchor="middle" fill="#0A1F44" font-size="9.5" font-weight="900">N</text>
+  </g>
+  <g transform="translate(46, 476)">
+    <line x1="0" y1="0" x2="80" y2="0" stroke="#0A1F44" stroke-width="2.5"/>
+    <line x1="0" y1="-4" x2="0" y2="4" stroke="#0A1F44" stroke-width="2"/>
+    <line x1="80" y1="-4" x2="80" y2="4" stroke="#0A1F44" stroke-width="2"/>
+    <text x="40" y="-6" text-anchor="middle" fill="#0A1F44" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">約 500 公尺</text>
+  </g>
 
   <!-- 中華白海豚重要棲息環境警示帶 -->
-  <path d="M40,76 L580,76 L575,92 L40,92 Z" fill="#0D9488" opacity="0.22"/>
-  <text x="215" y="88" fill="#0F766E" font-size="10.5" font-weight="700" font-family="Noto Sans TC, sans-serif">▲ 北側緊鄰：中華白海豚野生動物重要棲息環境邊界（環境敏感查核點）</text>
+  <rect x="88" y="76" width="526" height="19" rx="4" fill="#0D9488" opacity="0.24"/>
+  <text x="351" y="89" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="800" font-family="Noto Sans TC, sans-serif">▲ 北側外海緊鄰：中華白海豚野生動物重要棲息環境（環境敏感查核點）</text>
 
-  <!-- 東二區填海造陸主體（傾斜島型輪廓） -->
-  <polygon points="210,115 510,138 468,450 158,428" fill="#FEF3C7" stroke="#0A1F44" stroke-width="2.5"/>
-  <!-- 臨時海堤標示（北側與西側） -->
-  <polyline points="158,428 210,115 510,138" fill="none" stroke="#DC2626" stroke-width="4" stroke-dasharray="9,4"/>
-  <rect x="70" y="232" width="112" height="44" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
-  <text x="78" y="250" fill="#DC2626" font-size="10.5" font-weight="800" font-family="Noto Sans TC, sans-serif">北/西側臨時海堤</text>
-  <text x="78" y="266" fill="#334155" font-size="9.5" font-family="Noto Sans TC, sans-serif">維護費 0.616元/m²/月</text>
+  <!-- 東側新興水道與陸域海岸 -->
+  <path d="M555,105 L530,485 L624,485 L624,105 Z" fill="#E2E8F0" opacity="0.72"/>
+  <text x="590" y="210" fill="#475569" font-size="11" font-weight="700" writing-mode="tb">台西鄉陸域（魚塭／五條港）</text>
+  <text x="519" y="232" fill="#1E40AF" font-size="13" font-weight="800" writing-mode="tb">新興水道</text>
 
-  <!-- 已出租坵塊 286-11 (北) 與 286-10 (南)：碩力光電 271.968 MW -->
-  <line x1="184" y1="274" x2="386" y2="292" stroke="#92400E" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="235" y="205" fill="#92400E" font-size="14" font-weight="800" font-family="Noto Sans TC, sans-serif">286-11 地號</text>
-  <text x="235" y="224" fill="#78350F" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">碩力光電 (韋能能源)</text>
-  <text x="235" y="241" fill="#78350F" font-size="10.5" font-family="Noto Sans TC, sans-serif">已商轉光電島北區</text>
+  <!-- 東二區填海造陸真實輪廓 (OSM way/102247970: 北寬偏東傾7.5°) -->
+  <polygon points="205,112 500,136 458,452 150,432" fill="#FEF3C7" stroke="#0A1F44" stroke-width="2.5"/>
+  <!-- 北/西側臨時海堤 -->
+  <polyline points="150,432 205,112 500,136" fill="none" stroke="#DC2626" stroke-width="4" stroke-dasharray="9,4"/>
+  <rect x="44" y="255" width="124" height="44" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="52" y="273" fill="#DC2626" font-size="10.5" font-weight="800">北/西側臨時海堤</text>
+  <text x="52" y="289" fill="#334155" font-size="9.5">維護費 0.616 元/m²/月</text>
 
-  <text x="215" y="346" fill="#92400E" font-size="14" font-weight="800" font-family="Noto Sans TC, sans-serif">286-10 地號</text>
-  <text x="215" y="365" fill="#78350F" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">合計 226 公頃 / 271.968 MW</text>
-  <text x="215" y="382" fill="#78350F" font-size="10.5" font-family="Noto Sans TC, sans-serif">含場內 161kV 專屬升壓站</text>
+  <!-- 已出租坵塊 286-11 (北) 與 286-10 (南)：碩力光能 271.968 MW -->
+  <line x1="178" y1="274" x2="386" y2="292" stroke="#92400E" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="218" y="200" fill="#92400E" font-size="13.5" font-weight="800">286-11 地號</text>
+  <text x="218" y="219" fill="#78350F" font-size="11" font-weight="700">碩力光能 (統編 76868305)</text>
+  <text x="218" y="236" fill="#78350F" font-size="10">雲林新興發電廠北區 (2020/04簽約)</text>
+
+  <text x="202" y="340" fill="#92400E" font-size="13.5" font-weight="800">286-10 地號</text>
+  <text x="202" y="359" fill="#78350F" font-size="11" font-weight="700">合計 226 公頃 / 271.968 MW</text>
+  <text x="202" y="376" fill="#78350F" font-size="10">OSM 中心：23.7279°N, 120.1607°E</text>
+
+  <!-- 碩力 161kV 自備特高壓變電站位置（實測空拍位於286-10東南側橋頭旁） -->
+  <rect x="380" y="388" width="84" height="34" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+  <text x="386" y="403" fill="#B45309" font-size="9.5" font-weight="800">⚡ 碩力161kV站</text>
+  <text x="386" y="416" fill="#64748B" font-size="8.5">自備站(無共站權)</text>
 
   <!-- 286-12 卵塊石堆置區 (3.94 ha) -->
-  <polygon points="415,131 502,138 498,166 411,159" fill="url(#rockHatch)" stroke="#B45309" stroke-width="2"/>
-  <rect x="424" y="136" width="66" height="20" rx="3" fill="#FFFFFF" opacity="0.92"/>
-  <text x="430" y="150" fill="#B45309" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace">286-12</text>
+  <polygon points="410,129 495,136 491,164 406,157" fill="url(#rockHatch)" stroke="#B45309" stroke-width="2"/>
+  <rect x="418" y="135" width="66" height="19" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="424" y="148" fill="#B45309" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">286-12</text>
 
   <!-- 286-9 北側堆置區 (13.66 ha, WP1-WP4) -->
-  <polygon points="402,174 494,182 480,268 389,260" fill="url(#rockHatch)" stroke="#B45309" stroke-width="2"/>
-  <rect x="404" y="198" width="76" height="42" rx="4" fill="#FFFFFF" opacity="0.93"/>
-  <text x="411" y="214" fill="#B45309" font-size="10.5" font-weight="800" font-family="Noto Sans TC, sans-serif">286-9 北側</text>
-  <text x="411" y="229" fill="#78350F" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">13.66 ha 堆置</text>
-  <!-- WP1-WP4 控制點 -->
-  <circle cx="494" cy="182" r="4" fill="#DC2626"/><text x="499" y="182" fill="#DC2626" font-size="9" font-weight="700">WP1</text>
-  <circle cx="480" cy="268" r="4" fill="#DC2626"/><text x="485" y="272" fill="#DC2626" font-size="9" font-weight="700">WP2</text>
-  <circle cx="389" cy="260" r="4" fill="#DC2626"/><text x="364" y="264" fill="#DC2626" font-size="9" font-weight="700">WP3</text>
-  <circle cx="402" cy="174" r="4" fill="#DC2626"/><text x="377" y="176" fill="#DC2626" font-size="9" font-weight="700">WP4</text>
+  <polygon points="396,172 488,180 475,264 383,256" fill="url(#rockHatch)" stroke="#B45309" stroke-width="2"/>
+  <rect x="398" y="196" width="76" height="40" rx="4" fill="#FFFFFF" opacity="0.94"/>
+  <text x="405" y="212" fill="#B45309" font-size="10" font-weight="800">286-9 北側</text>
+  <text x="405" y="227" fill="#78350F" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">13.66 ha 堆石</text>
+  <circle cx="488" cy="180" r="4" fill="#DC2626"/><text x="493" y="180" fill="#DC2626" font-size="8.5" font-weight="800">WP1</text>
+  <circle cx="475" cy="264" r="4" fill="#DC2626"/><text x="480" y="268" fill="#DC2626" font-size="8.5" font-weight="800">WP2</text>
+  <circle cx="383" cy="256" r="4" fill="#DC2626"/><text x="358" y="260" fill="#DC2626" font-size="8.5" font-weight="800">WP3</text>
+  <circle cx="396" cy="172" r="4" fill="#DC2626"/><text x="371" y="174" fill="#DC2626" font-size="8.5" font-weight="800">WP4</text>
 
   <!-- 本次公告出租坵塊：286-9 南側 21 公頃 -->
-  <polygon points="389,260 480,268 463,390 372,382" fill="#2563EB" fill-opacity="0.82" stroke="#0A1F44" stroke-width="2.5"/>
-  <text x="394" y="308" fill="#FFFFFF" font-size="13" font-weight="900" font-family="Noto Sans TC, sans-serif">本案招租標的</text>
-  <text x="392" y="328" fill="#FDE68A" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">286-9 (南側)</text>
-  <text x="398" y="348" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Noto Sans TC, sans-serif">暫定 21 公頃</text>
-  <text x="392" y="366" fill="#DBEAFE" font-size="10" font-family="Noto Sans TC, sans-serif">預估 21~26 MWp</text>
+  <polygon points="383,256 475,264 460,382 368,374" fill="#2563EB" fill-opacity="0.86" stroke="#0A1F44" stroke-width="2.5"/>
+  <text x="387" y="302" fill="#FFFFFF" font-size="12.5" font-weight="900">本案招租標的</text>
+  <text x="386" y="321" fill="#FDE68A" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace">286-9 (南側)</text>
+  <text x="392" y="340" fill="#FFFFFF" font-size="12.5" font-weight="800">暫定 21 公頃</text>
+  <text x="386" y="357" fill="#DBEAFE" font-size="9.5" font-family="JetBrains Mono, monospace">23.7281°N, 120.1648°E</text>
 
-  <!-- 搬運箭頭：由286-9南側搬向北側13.66ha與286-12 -->
-  <path d="M432,290 C442,265 444,254 446,242" fill="none" stroke="#F59E0B" stroke-width="3.5" marker-end="url(#arrowGold)"/>
+  <!-- 搬運箭頭 -->
+  <path d="M427,282 C437,262 439,252 441,240" fill="none" stroke="#F59E0B" stroke-width="3.5" marker-end="url(#arrowGold)"/>
 
   <!-- 286-8 維持現況區 -->
-  <polygon points="300,404 452,418 448,444 296,430" fill="url(#rockHatch)" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="342" y="414" width="68" height="18" rx="3" fill="#FFFFFF" opacity="0.92"/>
-  <text x="347" y="427" fill="#334155" font-size="9.5" font-weight="700">286-8 現況</text>
+  <polygon points="295,418 446,429 443,450 292,439" fill="url(#rockHatch)" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="338" y="424" width="66" height="17" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="343" y="436" fill="#334155" font-size="9" font-weight="700">286-8 現況</text>
 
-  <!-- 施工便橋警示 -->
-  <path d="M454,435 L588,452" stroke="#DC2626" stroke-width="5" stroke-dasharray="6,3"/>
-  <rect x="448" y="454" width="168" height="34" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
-  <text x="456" y="469" fill="#991B1B" font-size="10" font-weight="800" font-family="Noto Sans TC, sans-serif">⚠ 施工便橋路權紅旗</text>
-  <text x="456" y="482" fill="#7F1D1D" font-size="9" font-family="Noto Sans TC, sans-serif">須知10T vs 附錄160T｜碩力維護</text>
+  <!-- 南施工便橋往東接中央路 (真實方位：南側東向跨新興水道) -->
+  <path d="M454,428 L552,442 L618,452" fill="none" stroke="#DC2626" stroke-width="5" stroke-dasharray="7,3"/>
+  <rect x="444" y="454" width="174" height="44" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="452" y="470" fill="#991B1B" font-size="10" font-weight="800">⚠ 施工便橋 → 接台西中央路</text>
+  <text x="452" y="484" fill="#7F1D1D" font-size="9">須知62點10T(碩力維護) vs 附錄160T</text>
+  <text x="452" y="494" fill="#991B1B" font-size="8.5">往東 2.85km 抵台西D/S・3.5km 抵泰源</text>
 
-  <!-- 右側麥肯錫量化情報卡 -->
-  <rect x="642" y="72" width="294" height="422" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="660" y="98" fill="#0A1F44" font-size="13.5" font-weight="800" font-family="Noto Sans TC, sans-serif">關鍵空間與土方工程數據</text>
+  <!-- 右側量化數據卡 -->
+  <rect x="642" y="72" width="294" height="434" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="660" y="98" fill="#0A1F44" font-size="13.5" font-weight="800">WGS84 實測座標與土方關鍵數據</text>
   <line x1="660" y1="108" x2="918" y2="108" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <rect x="660" y="120" width="258" height="62" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
-  <text x="672" y="140" fill="#1E40AF" font-size="11" font-weight="700">① 286-9 總面積 34.66 ha → 實租 21 ha</text>
-  <text x="672" y="158" fill="#334155" font-size="10.5">286-9 原始 346,610 m²，扣除北側 13.66 ha</text>
-  <text x="672" y="173" fill="#334155" font-size="10.5">堆置區後，南側 210,000 m² 為本次租賃範圍</text>
+  <rect x="660" y="118" width="258" height="68" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="672" y="137" fill="#1E40AF" font-size="11" font-weight="800">① 286-9 實租範圍（TWD97 換算）</text>
+  <text x="672" y="154" fill="#334155" font-size="10">• 286-9 總計 34.66 ha → 扣北側 13.66 ha</text>
+  <text x="672" y="169" fill="#334155" font-size="10">• 實租南側 21 ha 中心：23.7281°N, 120.1648°E</text>
+  <text x="672" y="182" fill="#1D4ED8" font-size="9.5" font-weight="700">★ 實際面積待搬運後地政分割實測結算</text>
 
-  <rect x="660" y="192" width="258" height="88" rx="8" fill="#FEF3C7" stroke="#FCD34D"/>
-  <text x="672" y="212" fill="#92400E" font-size="11" font-weight="800">② 強制搬運土方與消波塊（估 6,600 萬）</text>
-  <text x="672" y="230" fill="#78350F" font-size="10.5" font-family="JetBrains Mono, monospace">• 卵塊石：395,545 m³ (加286-12共40.9萬m³)</text>
-  <text x="672" y="246" fill="#78350F" font-size="10.5" font-family="JetBrains Mono, monospace">• 消波塊：2,184 塊 (含協克塊1,750塊)</text>
-  <text x="672" y="262" fill="#78350F" font-size="10.5">• 規範：限高 ≤ 3m、邊坡 &lt; 1:1、退縮 ≥ 5m</text>
-  <text x="672" y="274" fill="#B45309" font-size="9.5" font-weight="700">★ 搬運費＋監造費＋警衛管制由承租人全額負擔</text>
+  <rect x="660" y="194" width="258" height="86" rx="8" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="672" y="213" fill="#92400E" font-size="11" font-weight="800">② 強制搬運土方（手冊估 6,600 萬）</text>
+  <text x="672" y="230" fill="#78350F" font-size="10" font-family="JetBrains Mono, monospace">• 卵塊石：395,545 m³ (加286-12共40.9萬m³)</text>
+  <text x="672" y="245" fill="#78350F" font-size="10" font-family="JetBrains Mono, monospace">• 消波塊：2,184 塊 (含協克塊1,750塊)</text>
+  <text x="672" y="260" fill="#78350F" font-size="10">• 規範：限高 ≤ 3m、邊坡 &lt; 1:1、退縮 ≥ 5m</text>
+  <text x="672" y="274" fill="#B45309" font-size="9.5" font-weight="700">★ 依實作數量結算，須另編油料機具風險準備</text>
 
-  <rect x="660" y="290" width="258" height="72" rx="8" fill="#FEE2E2" stroke="#FCA5A5"/>
-  <text x="672" y="310" fill="#991B1B" font-size="11" font-weight="800">③ 基地高程落差與便橋條文衝突</text>
-  <text x="672" y="328" fill="#7F1D1D" font-size="10.5">• 286-9 東側測點高程 +0.78m ~ +12.5m (起伏大)</text>
-  <text x="672" y="343" fill="#7F1D1D" font-size="10.5">• 須知62點「臨時便橋限重10T」且須自洽碩力</text>
-  <text x="672" y="357" fill="#7F1D1D" font-size="10.5">• 附錄三「南施工便橋限重160T」須現勘確認</text>
+  <rect x="660" y="288" width="258" height="72" rx="8" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="672" y="307" fill="#991B1B" font-size="11" font-weight="800">③ 地形起伏與便橋載重條文落差</text>
+  <text x="672" y="324" fill="#7F1D1D" font-size="10">• 附圖2 測點 +0.78m ~ +12.5m，須整地排水</text>
+  <text x="672" y="339" fill="#7F1D1D" font-size="10">• 須知62點「臨時便橋限10T」由碩力維護</text>
+  <text x="672" y="353" fill="#7F1D1D" font-size="10">• 附錄三「南施工便橋限160T」須現場實測</text>
 
-  <rect x="660" y="372" width="258" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="672" y="392" fill="#0A1F44" font-size="11" font-weight="800">④ 286-9 北側堆置區 TWD97 控制點座標</text>
-  <text x="672" y="411" fill="#334155" font-size="10" font-family="JetBrains Mono, monospace">WP1: E 165099.54 | N 2625900.30</text>
-  <text x="672" y="427" fill="#334155" font-size="10" font-family="JetBrains Mono, monospace">WP2: E 165043.12 | N 2625471.23</text>
-  <text x="672" y="443" fill="#334155" font-size="10" font-family="JetBrains Mono, monospace">WP3: E 164730.15 | N 2625512.37</text>
-  <text x="672" y="459" fill="#334155" font-size="10" font-family="JetBrains Mono, monospace">WP4: E 164786.55 | N 2625941.46</text>
-  <text x="672" y="474" fill="#64748B" font-size="9.5">來源：115年11月核定版出租手冊附圖1~3</text>
+  <rect x="660" y="368" width="258" height="126" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="672" y="388" fill="#0A1F44" font-size="11" font-weight="800">④ 北側堆置區實測座標 (WGS84 / TWD97)</text>
+  <text x="672" y="406" fill="#334155" font-size="9.5" font-family="JetBrains Mono, monospace">WP1: 23.734786, 120.167246 (NE)</text>
+  <text x="672" y="422" fill="#334155" font-size="9.5" font-family="JetBrains Mono, monospace">WP2: 23.730909, 120.166718 (SE)</text>
+  <text x="672" y="438" fill="#334155" font-size="9.5" font-family="JetBrains Mono, monospace">WP3: 23.731264, 120.163646 (SW)</text>
+  <text x="672" y="454" fill="#334155" font-size="9.5" font-family="JetBrains Mono, monospace">WP4: 23.735141, 120.164174 (NW)</text>
+  <text x="672" y="473" fill="#1D4ED8" font-size="9.5" font-weight="700">✓ 座標已與 OSM / 衛星影像交叉套疊驗真</text>
+  <text x="672" y="487" fill="#64748B" font-size="9">來源：核定手冊附圖1~3 × OpenStreetMap</text>
 </svg>

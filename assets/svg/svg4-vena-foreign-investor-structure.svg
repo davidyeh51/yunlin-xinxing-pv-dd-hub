@@ -1,71 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-label="上一案外資法人投資者韋能能源與碩力光能股權架構及競合分析圖">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 475" role="img" aria-label="上一案外資法人碩力光能與台灣韋能能源控股五層股權架構圖">
   <defs>
     <marker id="arrDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1E4079"/></marker>
   </defs>
-  <rect width="960" height="460" rx="12" fill="#F8FAFC"/>
+  <rect width="960" height="475" rx="12" fill="#F8FAFC"/>
   <rect x="0" y="0" width="960" height="54" rx="12" fill="#0A1F44"/>
   <rect x="0" y="42" width="960" height="12" fill="#0A1F44"/>
-  <text x="24" y="25" fill="#FDE68A" font-size="11" font-weight="700">專題深潛②｜上一案承租外資法人（2019 標租 → 2023 啟用 271.968 MW 全台最大光電島）</text>
-  <text x="24" y="44" fill="#FFFFFF" font-size="16" font-weight="800">貝萊德 / GIP 旗下韋能能源（碩力光能）環抱本基地並握有便橋維運權，具備絕對主場優勢</text>
+  <text x="24" y="25" fill="#FDE68A" font-size="11" font-weight="700">專題深潛②（v2.0 商工登記補全）｜2019/11/25 公告 → 2020/04/24「碩力公司籌備處」簽約</text>
+  <text x="24" y="44" fill="#FFFFFF" font-size="15.5" font-weight="800">碩力光能(76868305) → 台灣韋能控股(83709487) → 荷蘭商 Vena B.V. → GIP／貝萊德五層外資鏈</text>
 
-  <!-- 左半：三層股權與實績架構 -->
-  <rect x="26" y="74" width="440" height="364" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="44" y="100" fill="#0A1F44" font-size="13" font-weight="800">上一案外資控制權與專案執行架構</text>
+  <!-- 左半：完整五層法人與登記架構 -->
+  <rect x="24" y="70" width="444" height="386" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="95" fill="#0A1F44" font-size="13" font-weight="800">台灣商工登記 × 終極母基金五層 KYC 架構</text>
 
-  <!-- Layer 1: BlackRock / GIP -->
-  <rect x="52" y="116" width="388" height="62" rx="8" fill="#0A1F44"/>
-  <text x="68" y="138" fill="#FDE68A" font-size="10.5" font-weight="700">最終母基金（2024 併購整合）</text>
-  <text x="68" y="158" fill="#FFFFFF" font-size="13" font-weight="800">BlackRock 貝萊德 × GIP（全球基礎建設合夥基金）</text>
-  <text x="68" y="172" fill="#94A3B8" font-size="9.5">全球頂尖基礎建設資本，具極低資金成本與長期持有能力</text>
+  <!-- Tier 1: BlackRock / GIP -->
+  <rect x="44" y="108" width="404" height="48" rx="7" fill="#0A1F44"/>
+  <text x="58" y="126" fill="#FDE68A" font-size="9.8" font-weight="700">① 終極基金體系（最終受益人須以股權名冊核實）</text>
+  <text x="58" y="145" fill="#FFFFFF" font-size="12" font-weight="800">BlackRock 貝萊德 × GIP（全球基礎建設合夥基金，2024併購）</text>
 
-  <line x1="246" y1="178" x2="246" y2="202" stroke="#1E4079" stroke-width="2.5" marker-end="url(#arrDown)"/>
+  <line x1="246" y1="156" x2="246" y2="170" stroke="#1E4079" stroke-width="2" marker-end="url(#arrDown)"/>
 
-  <!-- Layer 2: Vena Energy -->
-  <rect x="52" y="208" width="388" height="64" rx="8" fill="#1E4079"/>
-  <text x="68" y="230" fill="#93C5FD" font-size="10.5" font-weight="700">亞太營運母公司（總部：新加坡）</text>
-  <text x="68" y="250" fill="#FFFFFF" font-size="13" font-weight="800">韋能能源（Vena Energy）</text>
-  <text x="68" y="265" fill="#DBEAFE" font-size="9.5">亞太最大民營再生能源開發商之一，深耕台灣地面/離島光電</text>
+  <!-- Tier 2: Vena Energy Singapore & Netherlands B.V. -->
+  <rect x="44" y="174" width="404" height="54" rx="7" fill="#1E4079"/>
+  <text x="58" y="192" fill="#93C5FD" font-size="9.8" font-weight="700">② 亞太營運母公司（新加坡）× 登記外資控股主體（荷蘭商）</text>
+  <text x="58" y="210" fill="#FFFFFF" font-size="11.8" font-weight="800">荷蘭商 Vena Energy Solar (Taiwan) B.V.</text>
+  <text x="58" y="223" fill="#DBEAFE" font-size="9">代表董事層級具明確外資法人關係（韋能能源 Vena Energy 亞太平台）</text>
 
-  <line x1="246" y1="272" x2="246" y2="296" stroke="#1E4079" stroke-width="2.5" marker-end="url(#arrDown)"/>
+  <line x1="246" y1="228" x2="246" y2="242" stroke="#1E4079" stroke-width="2" marker-end="url(#arrDown)"/>
 
-  <!-- Layer 3: 碩力光能 + 星能統包 -->
-  <rect x="52" y="302" width="232" height="118" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-  <text x="64" y="324" fill="#92400E" font-size="12" font-weight="800">碩力光能股份有限公司</text>
-  <text x="64" y="343" fill="#78350F" font-size="10.5">• 承租：286-10 &amp; 286-11 (226 ha)</text>
-  <text x="64" y="360" fill="#78350F" font-size="10.5">• 容量：271.968 MW (約68萬片模組)</text>
-  <text x="64" y="377" fill="#78350F" font-size="10.5">• 年發電：~4 億度 (≈1,470 kWh/kWp)</text>
-  <text x="64" y="394" fill="#78350F" font-size="10.5">• 商轉：2022分期併網 / 2023/4開幕</text>
-  <text x="64" y="410" fill="#B45309" font-size="9.5" font-weight="700">★ 租期同樣為 6~20 年（只租不售）</text>
+  <!-- Tier 3: 台灣韋能能源控股 (83709487) -->
+  <rect x="44" y="246" width="404" height="50" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="58" y="264" fill="#1E40AF" font-size="9.8" font-weight="700">③ 在台控股層級（商工登記實證）</text>
+  <text x="58" y="283" fill="#0A1F44" font-size="12" font-weight="800">台灣韋能能源控股股份有限公司（統編：83709487）</text>
 
-  <rect x="296" y="302" width="144" height="118" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
-  <text x="308" y="324" fill="#1E40AF" font-size="11.5" font-weight="800">核心工程夥伴</text>
-  <text x="308" y="344" fill="#1E293B" font-size="10.5" font-weight="700">星能股份有限公司</text>
-  <text x="308" y="360" fill="#475569" font-size="9.5">(台泥集團旗下)</text>
-  <text x="308" y="379" fill="#334155" font-size="9.5">• 統包場內 161kV</text>
-  <text x="308" y="393" fill="#334155" font-size="9.5">  特高壓變電站(4主變)</text>
-  <text x="308" y="407" fill="#334155" font-size="9.5">• 161kV 地下輸電線</text>
+  <line x1="246" y1="296" x2="246" y2="310" stroke="#1E4079" stroke-width="2" marker-end="url(#arrDown)"/>
 
-  <!-- 右半：對本案 286-9 的四大競合衝擊矩陣 -->
-  <rect x="486" y="74" width="448" height="364" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="504" y="100" fill="#0A1F44" font-size="13" font-weight="800">對本案 286-9 投資者的四大戰略影響</text>
+  <!-- Tier 4: 碩力光能 (76868305) + 星能統包 -->
+  <rect x="44" y="314" width="246" height="126" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="56" y="335" fill="#92400E" font-size="11.5" font-weight="800">④ 碩力光能股份有限公司</text>
+  <text x="56" y="351" fill="#B45309" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">統一編號：76868305</text>
+  <text x="56" y="367" fill="#78350F" font-size="9.8">• 2020/04/24 碩力籌備處簽約</text>
+  <text x="56" y="382" fill="#78350F" font-size="9.8">• 案址：新興段 286-10 / 286-11 (226ha)</text>
+  <text x="56" y="397" fill="#78350F" font-size="9.8">• 規模：271.968 MW (雲林新興發電廠)</text>
+  <text x="56" y="412" fill="#78350F" font-size="9.8">• 實績：年發 ~4 億度 (≈1,470 kWh/kWp)</text>
+  <text x="56" y="428" fill="#991B1B" font-size="9" font-weight="700">⚠ 簽約當日股權與投審會核准仍待調閱</text>
 
-  <rect x="504" y="116" width="412" height="72" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
-  <text x="518" y="137" fill="#991B1B" font-size="11.5" font-weight="800">① 便橋路權掐喉（須知第 62 點）</text>
-  <text x="518" y="155" fill="#7F1D1D" font-size="10.5">臨時施工便橋由「既有廠商（碩力）」負責保養維護且兩側已架</text>
-  <text x="518" y="171" fill="#7F1D1D" font-size="10.5">設輸電管路；園管局明言不協調，本方進場重機具須與碩力談判。</text>
+  <rect x="300" y="314" width="148" height="126" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="312" y="335" fill="#0A1F44" font-size="11" font-weight="800">⑤ 電力統包夥伴</text>
+  <text x="312" y="354" fill="#1E293B" font-size="10.5" font-weight="700">星能股份有限公司</text>
+  <text x="312" y="369" fill="#475569" font-size="9.2">(台泥集團旗下)</text>
+  <text x="312" y="388" fill="#334155" font-size="9.5">• 統包場內 161kV</text>
+  <text x="312" y="402" fill="#334155" font-size="9.5">  特高壓自備升壓站</text>
+  <text x="312" y="416" fill="#334155" font-size="9.5">• 161kV 地下輸電線</text>
+  <text x="312" y="430" fill="#64748B" font-size="8.8">(第三方無既定共用權)</text>
 
-  <rect x="504" y="198" width="412" height="72" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
-  <text x="518" y="219" fill="#92400E" font-size="11.5" font-weight="800">② 競標回饋金的不對稱優勢</text>
-  <text x="518" y="237" fill="#78350F" font-size="10.5">韋能若投標，既有 161kV 站、O&amp;M 駐場班組與便橋均可攤提共享，</text>
-  <text x="518" y="253" fill="#78350F" font-size="10.5">邊際成本遠低於新進者，有能力出到 22%~25%+ 回饋金搶標。</text>
+  <!-- 右半：對本案 286-9 的四大戰略影響 -->
+  <rect x="486" y="70" width="450" height="386" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="504" y="95" fill="#0A1F44" font-size="13" font-weight="800">對本案 286-9 投資者的四大關鍵影響與查核重點</text>
 
-  <rect x="504" y="280" width="412" height="72" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
-  <text x="518" y="301" fill="#065F46" font-size="11.5" font-weight="800">③ 絕佳發電效能基準驗證（真實運轉實績）</text>
-  <text x="518" y="319" fill="#064E3B" font-size="10.5">碩力 272MW 雙面模組年發電 4 億度，證實新興區實測年等效日照</text>
-  <text x="518" y="335" fill="#064E3B" font-size="10.5">達 1,420~1,470 kWh/kWp，顯著降低本案資源評估不確定性。</text>
+  <rect x="504" y="110" width="414" height="78" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="518" y="131" fill="#991B1B" font-size="11.5" font-weight="800">① 施工便橋路權掐喉（須知第 62 點）</text>
+  <text x="518" y="149" fill="#7F1D1D" font-size="10.2">臨時便橋由「既有廠商（碩力）」負責保養維護且兩側已架設</text>
+  <text x="518" y="165" fill="#7F1D1D" font-size="10.2">輸電管路；園管局不負協調責任，本方重機具進場須先行協議。</text>
+  <text x="518" y="180" fill="#B91C1C" font-size="9.5" font-weight="700">★ 12/03 現勘同步核對須知 10T vs 附錄三南便橋 160T 差異</text>
 
-  <rect x="504" y="362" width="412" height="62" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
-  <text x="518" y="383" fill="#1E40AF" font-size="11.5" font-weight="800">④ 合作探詢策略：化競爭為共贏</text>
-  <text x="518" y="401" fill="#1E3A8A" font-size="10.5">12/05 前主動拜會韋能台灣團隊：確認其參標意願、探詢便橋共用</text>
-  <text x="518" y="415" fill="#1E3A8A" font-size="10.5">費率與 161kV 共站／聯合投標（Consortium）可行性。</text>
+  <rect x="504" y="198" width="414" height="76" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="518" y="219" fill="#92400E" font-size="11.5" font-weight="800">② 競標回饋金的不對稱優勢（防範贏家詛咒）</text>
+  <text x="518" y="237" fill="#78350F" font-size="10.2">韋能若投標，既有 161kV 站、O&amp;M 班組與便橋均可邊際共享，</text>
+  <text x="518" y="253" fill="#78350F" font-size="10.2">成本遠低於新進者，有能力出逾 22%~25% 回饋金，切忌盲目跟價。</text>
+
+  <rect x="504" y="284" width="414" height="74" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="518" y="305" fill="#065F46" font-size="11.5" font-weight="800">③ 絕佳日照實證，但「前案容量不可代入本案」</text>
+  <text x="518" y="323" fill="#064E3B" font-size="10.2">碩力 226ha 建 272MW（1.20 MW/ha）且年發 1,470 kWh/kWp；</text>
+  <text x="518" y="339" fill="#064E3B" font-size="10.2">但 286-9 僅 21ha 且須留排水/邊坡緩衝，仍須依設計圖核實可建容量。</text>
+
+  <rect x="504" y="368" width="414" height="74" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="518" y="389" fill="#1E40AF" font-size="11.5" font-weight="800">④ KYC 歷史查證與商務拜會雙軌並行</text>
+  <text x="518" y="407" fill="#1E3A8A" font-size="10.2">法務端調閱碩力 2020 簽約至現況之歷史股權與投審會先例；</text>
+  <text x="518" y="423" fill="#1E3A8A" font-size="10.2">商務端 12/05 前拜會韋能台灣團隊確認過橋條件與參標意向。</text>
 </svg>
