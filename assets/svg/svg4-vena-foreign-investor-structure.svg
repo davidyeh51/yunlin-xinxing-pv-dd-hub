@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-label="上一案外資法人投資者韋能能源與碩力光能股權架構及競合分析圖">
+  <defs>
+    <marker id="arrDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1E4079"/></marker>
+  </defs>
+  <rect width="960" height="460" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="960" height="54" rx="12" fill="#0A1F44"/>
+  <rect x="0" y="42" width="960" height="12" fill="#0A1F44"/>
+  <text x="24" y="25" fill="#FDE68A" font-size="11" font-weight="700">專題深潛②｜上一案承租外資法人（2019 標租 → 2023 啟用 271.968 MW 全台最大光電島）</text>
+  <text x="24" y="44" fill="#FFFFFF" font-size="16" font-weight="800">貝萊德 / GIP 旗下韋能能源（碩力光能）環抱本基地並握有便橋維運權，具備絕對主場優勢</text>
+
+  <!-- 左半：三層股權與實績架構 -->
+  <rect x="26" y="74" width="440" height="364" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="100" fill="#0A1F44" font-size="13" font-weight="800">上一案外資控制權與專案執行架構</text>
+
+  <!-- Layer 1: BlackRock / GIP -->
+  <rect x="52" y="116" width="388" height="62" rx="8" fill="#0A1F44"/>
+  <text x="68" y="138" fill="#FDE68A" font-size="10.5" font-weight="700">最終母基金（2024 併購整合）</text>
+  <text x="68" y="158" fill="#FFFFFF" font-size="13" font-weight="800">BlackRock 貝萊德 × GIP（全球基礎建設合夥基金）</text>
+  <text x="68" y="172" fill="#94A3B8" font-size="9.5">全球頂尖基礎建設資本，具極低資金成本與長期持有能力</text>
+
+  <line x1="246" y1="178" x2="246" y2="202" stroke="#1E4079" stroke-width="2.5" marker-end="url(#arrDown)"/>
+
+  <!-- Layer 2: Vena Energy -->
+  <rect x="52" y="208" width="388" height="64" rx="8" fill="#1E4079"/>
+  <text x="68" y="230" fill="#93C5FD" font-size="10.5" font-weight="700">亞太營運母公司（總部：新加坡）</text>
+  <text x="68" y="250" fill="#FFFFFF" font-size="13" font-weight="800">韋能能源（Vena Energy）</text>
+  <text x="68" y="265" fill="#DBEAFE" font-size="9.5">亞太最大民營再生能源開發商之一，深耕台灣地面/離島光電</text>
+
+  <line x1="246" y1="272" x2="246" y2="296" stroke="#1E4079" stroke-width="2.5" marker-end="url(#arrDown)"/>
+
+  <!-- Layer 3: 碩力光能 + 星能統包 -->
+  <rect x="52" y="302" width="232" height="118" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="64" y="324" fill="#92400E" font-size="12" font-weight="800">碩力光能股份有限公司</text>
+  <text x="64" y="343" fill="#78350F" font-size="10.5">• 承租：286-10 &amp; 286-11 (226 ha)</text>
+  <text x="64" y="360" fill="#78350F" font-size="10.5">• 容量：271.968 MW (約68萬片模組)</text>
+  <text x="64" y="377" fill="#78350F" font-size="10.5">• 年發電：~4 億度 (≈1,470 kWh/kWp)</text>
+  <text x="64" y="394" fill="#78350F" font-size="10.5">• 商轉：2022分期併網 / 2023/4開幕</text>
+  <text x="64" y="410" fill="#B45309" font-size="9.5" font-weight="700">★ 租期同樣為 6~20 年（只租不售）</text>
+
+  <rect x="296" y="302" width="144" height="118" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="308" y="324" fill="#1E40AF" font-size="11.5" font-weight="800">核心工程夥伴</text>
+  <text x="308" y="344" fill="#1E293B" font-size="10.5" font-weight="700">星能股份有限公司</text>
+  <text x="308" y="360" fill="#475569" font-size="9.5">(台泥集團旗下)</text>
+  <text x="308" y="379" fill="#334155" font-size="9.5">• 統包場內 161kV</text>
+  <text x="308" y="393" fill="#334155" font-size="9.5">  特高壓變電站(4主變)</text>
+  <text x="308" y="407" fill="#334155" font-size="9.5">• 161kV 地下輸電線</text>
+
+  <!-- 右半：對本案 286-9 的四大競合衝擊矩陣 -->
+  <rect x="486" y="74" width="448" height="364" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="504" y="100" fill="#0A1F44" font-size="13" font-weight="800">對本案 286-9 投資者的四大戰略影響</text>
+
+  <rect x="504" y="116" width="412" height="72" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="518" y="137" fill="#991B1B" font-size="11.5" font-weight="800">① 便橋路權掐喉（須知第 62 點）</text>
+  <text x="518" y="155" fill="#7F1D1D" font-size="10.5">臨時施工便橋由「既有廠商（碩力）」負責保養維護且兩側已架</text>
+  <text x="518" y="171" fill="#7F1D1D" font-size="10.5">設輸電管路；園管局明言不協調，本方進場重機具須與碩力談判。</text>
+
+  <rect x="504" y="198" width="412" height="72" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="518" y="219" fill="#92400E" font-size="11.5" font-weight="800">② 競標回饋金的不對稱優勢</text>
+  <text x="518" y="237" fill="#78350F" font-size="10.5">韋能若投標，既有 161kV 站、O&amp;M 駐場班組與便橋均可攤提共享，</text>
+  <text x="518" y="253" fill="#78350F" font-size="10.5">邊際成本遠低於新進者，有能力出到 22%~25%+ 回饋金搶標。</text>
+
+  <rect x="504" y="280" width="412" height="72" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="518" y="301" fill="#065F46" font-size="11.5" font-weight="800">③ 絕佳發電效能基準驗證（真實運轉實績）</text>
+  <text x="518" y="319" fill="#064E3B" font-size="10.5">碩力 272MW 雙面模組年發電 4 億度，證實新興區實測年等效日照</text>
+  <text x="518" y="335" fill="#064E3B" font-size="10.5">達 1,420~1,470 kWh/kWp，顯著降低本案資源評估不確定性。</text>
+
+  <rect x="504" y="362" width="412" height="62" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="518" y="383" fill="#1E40AF" font-size="11.5" font-weight="800">④ 合作探詢策略：化競爭為共贏</text>
+  <text x="518" y="401" fill="#1E3A8A" font-size="10.5">12/05 前主動拜會韋能台灣團隊：確認其參標意願、探詢便橋共用</text>
+  <text x="518" y="415" fill="#1E3A8A" font-size="10.5">費率與 161kV 共站／聯合投標（Consortium）可行性。</text>
+</svg>

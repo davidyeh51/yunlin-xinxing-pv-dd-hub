@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>會議簡報擴充範本｜雲林新興區東二區 286-9 決策追蹤平台</title>
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <div class="brand-mark">YL</div>
+        <div>
+          <div class="brand-title">雲林新興區東二區 286-9 決策暨行動追蹤平台</div>
+          <div class="brand-sub">可擴充會議簡報標準框架（Meeting Briefing Template）</div>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a href="../index.html#meetings" class="btn btn-gold btn-sm">← 返回會議簡報中心</a>
+        <a href="m01-dd-executive-briefing.html" class="btn btn-ghost-dark btn-sm">檢視 M01 完整示範簡報</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div class="hero-eyebrow" id="tplBadge">MEETING BRIEFING SLOT</div>
+      <h1 class="hero-title" id="tplTitle">會議簡報預留卡位</h1>
+      <div class="hero-conclusion" id="tplSummary">此頁面為本平台預留的標準化會議簡報擴充介面，支援透過 URL 參數（如 <code>?code=M02</code>）或 Supabase 資料庫自動載入該次會議議程、追蹤項目與相關紀要。</div>
+      <div class="kpi-strip">
+        <div class="kpi-card"><div class="kpi-label">會議編號</div><div class="kpi-value mono" id="tplCode">M02</div></div>
+        <div class="kpi-card"><div class="kpi-label">預定日期</div><div class="kpi-value mono" id="tplDate">2026-12-07</div></div>
+        <div class="kpi-card"><div class="kpi-label">主講／主責團隊</div><div class="kpi-value" style="font-size:1rem;" id="tplPresenter">工程技術組 ✕ 電力商務組</div></div>
+        <div class="kpi-card"><div class="kpi-label">狀態</div><div class="kpi-value warn" id="tplStatus">預定召開 (Scheduled)</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">MECE AGENDA FRAMEWORK</div>
+          <h2 class="section-title">本次會議麥肯錫建議議程與必備交付物</h2>
+        </div>
+      </div>
+      <div id="agendaGrid" class="grid-3"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">EXTENSIBILITY GUIDE</div>
+          <h2 class="section-title">如何快速擴充為正式 10 分鐘互動簡報？</h2>
+        </div>
+      </div>
+      <div class="card card-accent-navy">
+        <ol style="margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:0.65rem;font-size:0.92rem;">
+          <li><strong>步驟一（複製標準簡報檔）：</strong>複製 <code>briefings/m01-dd-executive-briefing.html</code> 為 <code>briefings/m02-field-grid-review.html</code>（或 M03、M04 等）。</li>
+          <li><strong>步驟二（填入麥肯錫投影片資料與 SVG）：</strong>依 SCQA 與金字塔行動標題填入本次會議之實測數據、重繪 SVG 圖表與三段式講稿。</li>
+          <li><strong>步驟三（首頁一鍵註冊／同步搜尋）：</strong>在首頁「會議簡報中心」點選「＋ 新增／登錄會議簡報」（或直接更新 Supabase <code>yl_pv_dd_meetings</code> 資料表），首頁將自動顯示新簡報卡片並納入全域關鍵字檢索！</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/dd-data.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const code = params.get('code') || 'M02';
+      const meeting = (window.DD_DATA.defaultMeetings || []).find(m => m.code === code) || {
+        code, title: `${code} 專案決策追蹤會議（擴充卡位）`, meeting_date: '待定',
+        presenter: '專案決策團隊', status: 'scheduled',
+        summary: '此會議為可擴充預留簡報卡位，可透過 Supabase 登錄會議資料或複製 M01 簡報模板發布正式版本。'
+      };
+      document.getElementById('tplBadge').textContent = `EXTENSIBLE BRIEFING SLOT｜${meeting.code}`;
+      document.getElementById('tplCode').textContent = meeting.code;
+      document.getElementById('tplTitle').textContent = `${meeting.code}｜${meeting.title}`;
+      document.getElementById('tplSummary').textContent = meeting.summary;
+      document.getElementById('tplDate').textContent = meeting.meeting_date;
+      document.getElementById('tplPresenter').textContent = meeting.presenter;
+      document.getElementById('tplStatus').textContent = meeting.status === 'published' ? '已發布' : '預定召開 (Scheduled)';
+
+      const agendas = {
+        M02: [
+          { tag: '議程 1｜00:00-05:00', title: '286-9 現場勘查與便橋實測回報', desc: '檢視東側低窪積水高程、卵塊石/消波塊現況空拍，並釐清須知 10 噸臨時便橋與附錄 160 噸南施工便橋實際承載與碩力通行條件。' },
+          { tag: '議程 2｜05:00-10:00', title: '泰源共同升壓站報價與搬石封頂價', desc: '審視泰源電力 22.8kV 側（3.5km/49MW）接入費、管路年租金意向書，及 3 家土建商 39.5 萬方卵塊石總價統包報價比較。' },
+          { tag: '議程 3｜10:00-15:00', title: '環評新制與海岸許可官方函覆檢視', desc: '確認園管局與環境部針對 2025/12 新修環評法第 5 條「20m 合併計算」與認定標準第 49 條豁免之書面見解，更新 Gate 2 狀態。' }
+        ],
+        M03: [
+          { tag: '議程 1｜00:00-05:00', title: '四道 Decision Gates 最終紅綠燈總檢', desc: '逐一查核 G1 併網路權、G2 環評海岸、G3 財務與 CPPA、G4 搬石與備標四關卡證據，確認是否全數通過。' },
+          { tag: '議程 2｜05:00-10:00', title: '最終 20 年 DCF 與回饋金出價紅線拍板', desc: '依最新搬石與泰源報價重跑財務模型，鎖定第三階段電價競標回饋金最高出價上限（嚴守紀律不逾 21.5%）。' },
+          { tag: '議程 3｜10:00-15:00', title: '投標 Go/No-Go 正式決議與用印授權', desc: '核准 3% 投標保證金 (NT$536,760) 撥付與 12+15 份申請文件雙掛號寄件時程，確保 12/17 17:00 前準時送達。' }
+        ]
+      };
+      const list = agendas[code] || agendas.M02;
+      document.getElementById('agendaGrid').innerHTML = list.map(a => `
+        <div class="card card-accent-gold">
+          <span class="badge badge-gold mono" style="margin-bottom:0.5rem;">${a.tag}</span>
+          <h3>${a.title}</h3>
+          <p style="margin:0;font-size:0.86rem;color:#475569;">${a.desc}</p>
+        </div>`).join('');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雲林新興區東二區 286-9 太陽光電招租案｜投資盡職調查・決策暨行動方案追蹤平台</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">YL</div>
+        <div>
+          <div class="brand-title">雲林新興區東二區 286-9 太陽光電招租 DD 平台</div>
+          <div class="brand-sub">決策暨行動方案追蹤・麥肯錫架構・團隊協作（Supabase RLS）</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#meetings">會議簡報</a>
+        <a href="#special-dd">三大專題</a>
+        <a href="#pillars">法財技 DD</a>
+        <a href="#simulator">IRR 試算</a>
+        <a href="#gates">決策關卡</a>
+        <a href="#actions">行動追蹤</a>
+        <a href="#notes">團隊紀要</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="openSearchBtn" class="search-trigger" title="全域關鍵字搜尋 (Ctrl+K)">
+          <span>🔍 全域搜尋</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button id="authBtn" class="btn btn-gold btn-sm">🔐 團隊登入</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- 雲端同步狀態列 -->
+    <div class="sync-bar" id="syncBar">
+      <div>
+        <span class="sync-dot preview" id="syncDot"></span>
+        <strong id="syncTitle">預覽模式（已載入完整 DD 基準知識庫）</strong>
+        <span id="syncDesc" style="color:#475569;margin-left:0.35rem;">登入團隊帳號後即可與 Supabase PostgreSQL（RLS 保護）即時雙向同步關卡、行動、會議與紀要。</span>
+      </div>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <a href="https://www.bip.gov.tw/News_Content/5489/167307" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ 園管局官方公告</a>
+        <a href="briefings/m01-dd-executive-briefing.html" class="btn btn-primary btn-sm">▶ M01 10分鐘簡報</a>
+      </div>
+    </div>
+
+    <!-- Hero 執行摘要與最終建議 -->
+    <section class="hero-banner">
+      <div class="hero-eyebrow">EXECUTIVE DUE DILIGENCE VERDICT｜經濟部園管局 經園營二字第 1150108946A 號</div>
+      <h1 class="hero-title">雲林離島式基礎產業園區新興區東二區（新興段 286-9）太陽光電招租案</h1>
+      <div class="hero-conclusion">
+        <strong>麥肯錫核心定調：有條件參與（Conditional-Go）</strong> — 基地坐擁全台一級日照（~1,450 kWh/kWp）並緊鄰韋能能源 272 MW 光電島，惟受「<strong>6,600 萬卵塊石搬運</strong> ＋ <strong>CPI 調整底租 1,789 萬/年</strong> ＋ <strong>≥20% 售電回饋金</strong>」三重擠壓，官方 21 MW＋FIT 基準模型 <strong>Project IRR 為 -1.35%（DSCR 0.94x）</strong>。建議僅在 <strong>12/11 投資委員會</strong>前同步通過「<strong>泰源 22.8kV 併網鎖定、環評/海岸免除釋疑、26 MW＋100% 企業 CPPA ≥5.5 元、搬石成本封頂</strong>」四道關卡後始遞件，且回饋金嚴守 <strong>≤21.5%</strong>。
+      </div>
+
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.35rem;">
+        <a href="briefings/m01-dd-executive-briefing.html" class="btn btn-gold">▶ 開啟 M01 麥肯錫 10 分鐘完整簡報（14 頁・6 張重繪 SVG）</a>
+        <button id="heroSearchBtn" class="btn btn-ghost-dark">🔍 關鍵字快速查找條文／環評／升壓站／外資</button>
+        <a href="#actions" class="btn btn-ghost-dark">📋 查看 16 天極限備標行動清單</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">出租標的與暫定面積</div>
+          <div class="kpi-value mono">21.0 ha</div>
+          <div class="kpi-sub">新興段 286-9 南側（原 34.66 ha 扣北側堆石）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">收件截標期限（以寄達為憑）</div>
+          <div class="kpi-value danger mono">115/12/17 17:00</div>
+          <div class="kpi-sub" id="countdownSub">距離截標剩餘 16 天（雙掛號寄南港）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">電價回饋金底價 × 租期</div>
+          <div class="kpi-value warn mono">≥ 20% / 18 年</div>
+          <div class="kpi-sub">外加底租 1,789 萬/年 + 海堤費 155 萬/年</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">特殊強制搬石成本</div>
+          <div class="kpi-value warn mono">NT$ 6,600 萬+</div>
+          <div class="kpi-sub">395,545 m³ 卵塊石 ＋ 2,184 塊消波塊</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">最近升壓站實務首選</div>
+          <div class="kpi-value ok mono">泰源 3.5 km</div>
+          <div class="kpi-sub">22.8kV 餘 49 MW（台西 D/S 3.28 km 自建過貴）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">20 年 Equity IRR 區間</div>
+          <div class="kpi-value mono">-9.4% → +6.8%</div>
+          <div class="kpi-sub">26MW+100% CPPA 5.5元+續租可達 8.5%+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 1：會議簡報中心（預留可擴充框架） -->
+    <section id="meetings" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">EXTENSIBLE BRIEFING HUB｜可擴充會議簡報框架</div>
+          <h2 class="section-title">各次會議簡報中心（首頁直連各次麥肯錫簡報與預留卡位）</h2>
+        </div>
+        <button id="openAddMeetingBtn" class="btn btn-primary btn-sm">＋ 擴充新增會議簡報</button>
+      </div>
+      <div id="meetingsGrid" class="grid-3"></div>
+    </section>
+
+    <!-- 區塊 2：三大指定核心專題深潛（含原創重繪 SVG） -->
+    <section id="special-dd" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">SPECIAL DD FOCUS｜投資人三大指定焦點深度核查</div>
+          <h2 class="section-title">環評法新制 ✕ 上一案外資投資者（韋能能源）✕ 附近最近升壓站與空間重繪</h2>
+        </div>
+      </div>
+
+      <div class="tabs" data-tabgroup="special">
+        <button class="tab-btn active" data-tab="sp-eia">① 是否具有環評與海岸許可</button>
+        <button class="tab-btn" data-tab="sp-vena">② 上一案法人外資（韋能／碩力）</button>
+        <button class="tab-btn" data-tab="sp-grid">③ 附近最近升壓站與併網評比</button>
+        <button class="tab-btn" data-tab="sp-site">④ 286-9 基地空間與卵塊石搬運</button>
+      </div>
+
+      <!-- Tab 1: 環評 -->
+      <div class="tab-panel active" id="tab-sp-eia">
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="card card-accent-crimson">
+            <span class="badge badge-red" style="margin-bottom:0.45rem;">核心確認結論｜高度灰色地帶須書面釐清</span>
+            <h3>既有園區已環評，但 2025/12 新修《環評法》恐觸發「20 公尺相鄰累積合併」</h3>
+            <ul style="margin:0.5rem 0 0;padding-left:1.2rem;font-size:0.88rem;display:flex;flex-direction:column;gap:0.45rem;">
+              <li><strong>歷史環評背景：</strong>雲林離島式基礎產業園區早期已通過整體工業區環評（原規劃石化/基礎工業），後轉型為再生能源發展區；惟近年台西區轉型仍須辦理「第二次環境影響差異分析報告」。</li>
+              <li><strong>2025/12/1 新法巨變：</strong>立院於 2025/11/14 三讀修正《環評法》第 5 條（12/1 生效、2026/2 修子法），明定一般地面型太陽光電 <strong>≥40 MW 或 ≥40 公頃須環評</strong>，且<strong>水平距離 20 公尺內相鄰案場須合併計算</strong>防範化整為零。</li>
+              <li><strong>本案關鍵雷區：</strong>286-9 單案 21 ha / 21~26 MW 未達門檻，但與隔壁碩力光電 286-10 / 286-11（226 ha / 271.968 MW）<strong>零距離緊鄰</strong>！須確認是否適用《認定標準》第 49 條「既經環評園區免環評」例外條款。</li>
+            </ul>
+          </div>
+          <div class="card card-accent-gold">
+            <span class="badge badge-gold" style="margin-bottom:0.45rem;">海岸管理法 ✕ 白海豚棲地 ✕ 契約風險轉嫁</span>
+            <h3>北側緊鄰中華白海豚重要棲息環境，且須知第 15 點將環評責任完全轉嫁承租人</h3>
+            <ul style="margin:0.5rem 0 0;padding-left:1.2rem;font-size:0.88rem;display:flex;flex-direction:column;gap:0.45rem;">
+              <li><strong>生態敏感地標：</strong>官方附錄四地圖明確標示新興區北側外海緊貼「<strong>中華白海豚野生動物重要棲息環境</strong>」邊界。</li>
+              <li><strong>海岸管理法切結：</strong>附表 12 要求投資人勾選知悉須依內政部《海岸管理法》與「一級海岸保護區以外特定區位利用管理辦法」申請開發許可。</li>
+              <li><strong>契約硬性罰則（須知第 15 點／契約第 9 條）：</strong>若經認定須辦環評或海岸許可，承租人須於<strong>簽約 1 年內自費完成遞件審查</strong>（駁回限 1 年內重送）；若棄標或遭終止租約，須承諾主動<strong>撤回或廢止環評案</strong>。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <div id="svg-eia"></div>
+          <div class="svg-caption">
+            <span>圖 3｜2025/12 新修《環評法》第 5 條 ×《海岸管理法》合規判定決策樹（原創重繪向量圖）</span>
+            <a href="assets/svg/svg3-eia-coastal-decision-tree.svg" download class="btn btn-outline btn-sm">⬇ 下載高解析 SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: 上一案外資 -->
+      <div class="tab-panel" id="tab-sp-vena">
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="card card-accent-navy">
+            <span class="badge badge-navy" style="margin-bottom:0.45rem;">外資身分精準核實</span>
+            <h3>新加坡韋能能源（Vena Energy）／在台專案公司「碩力光能股份有限公司」</h3>
+            <ul style="margin:0.5rem 0 0;padding-left:1.2rem;font-size:0.88rem;display:flex;flex-direction:column;gap:0.45rem;">
+              <li><strong>最終資本背景：</strong>韋能能源為全球基礎建設基金巨頭 <strong>GIP（Global Infrastructure Partners）</strong> 旗下亞太旗艦再生能源平台；GIP 已於 <strong>2024 年由全球最大資產管理公司 BlackRock（貝萊德）收購整合</strong>，具備極強長天期低成本資本優勢。</li>
+              <li><strong>上一案規模與實績：</strong>2019 年向工業局承租東二區相鄰之 <strong>286-10 與 286-11 地號共 226 公頃</strong>（租期 6~20 年），建置全台最大單一地面型光電島「<strong>雲林新興發電廠（271.968 MW / 約 68 萬片雙面模組）</strong>」，2022 分期併網、2023/4/22 全面開幕，年發電約 4 億度（實測等效日照高達 <strong>1,470 kWh/kWp</strong>）。</li>
+              <li><strong>核心統包體系：</strong>場內 161kV 特高壓變電站（4 台主變）與 161kV 地下輸電線由台泥集團旗下<strong>星能股份有限公司</strong>統包興建。</li>
+            </ul>
+          </div>
+          <div class="card card-accent-crimson">
+            <span class="badge badge-red" style="margin-bottom:0.45rem;">對本案 286-9 之關鍵競合衝擊</span>
+            <h3>碩力光能環抱本基地三面，並掌握「臨時施工便橋保養維護權」</h3>
+            <ul style="margin:0.5rem 0 0;padding-left:1.2rem;font-size:0.88rem;display:flex;flex-direction:column;gap:0.45rem;">
+              <li><strong>施工便橋路權掐喉（須知第 62 點）：</strong>條文明載東二區臨時施工便橋「由園區內既有廠商（碩力）負責保養維護，且兩側已架設輸電管路；申請人如有使用需求應自行與既有廠商協商，園管局不負協調責任」。</li>
+              <li><strong>競標不對稱優勢：</strong>若韋能能源本次進場競標，可共用場內 161kV 升壓站、O&amp;M 駐點團隊與既設便橋，省下上億元併網資本支出，具實力出到 22%~25%+ 回饋金搶標。</li>
+              <li><strong>戰略行動建議：</strong>12/05 前主動與韋能台灣團隊接洽，確認其參標態度、探詢便橋通行協議條件與 161kV 共站合作空間；切忌與主場玩家陷入盲目加價戰。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <div id="svg-vena"></div>
+          <div class="svg-caption">
+            <span>圖 4｜上一案外資法人（BlackRock／GIP／韋能能源／碩力光能）股權架構與競合關係圖（原創重繪向量圖）</span>
+            <a href="assets/svg/svg4-vena-foreign-investor-structure.svg" download class="btn btn-outline btn-sm">⬇ 下載高解析 SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: 升壓站 -->
+      <div class="tab-panel" id="tab-sp-grid">
+        <div class="svg-frame" style="margin-bottom:1rem;">
+          <div id="svg-grid"></div>
+          <div class="svg-caption">
+            <span>圖 2｜重繪自官方附錄四：四大鄰近升壓站／變電所距離、剩餘容量與併網路徑評比圖</span>
+            <a href="assets/svg/svg2-grid-substations-map.svg" download class="btn btn-outline btn-sm">⬇ 下載高解析 SVG</a>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card card-accent-emerald">
+            <span class="badge badge-green">★ 實務首選路徑</span>
+            <h3>泰源共同升壓站（22.8kV 側）</h3>
+            <p style="font-size:0.86rem;color:#334155;margin:0.4rem 0 0;">距離 <strong>3.5 km</strong>、目前尚餘約 <strong>49 MW</strong>（只要有容量即無 20MW 上限！）。併網總成本估 <strong>NT$ 0.95~1.1 億元</strong>，工期最契合 2.5 年併網紅線；惟屬民間自建，須於 12/04 前與泰源電力確認管路租金、接入費與實際剩餘容量。</p>
+          </div>
+          <div class="card card-accent-gold">
+            <span class="badge badge-gold">▲ 最近台電變電所（但過貴）</span>
+            <h3>台電 161kV 台西 D/S</h3>
+            <p style="font-size:0.86rem;color:#334155;margin:0.4rem 0 0;">官方實測路徑最近，僅 <strong>3.28 km</strong>（389.7m ＋ 2.85km ＋ 36m），尚餘 <strong>66 MW</strong>。但台電無法為標案預留容量（須報能源署核配），且 21~26MW 單獨自建 161kV 升壓站＋地纜須斥資 <strong>2.5~3.5 億元</strong>，直接導致 Equity IRR 跌至 3.1%。</p>
+          </div>
+          <div class="card card-accent-crimson">
+            <span class="badge badge-red">✕ 高風險建議排除</span>
+            <h3>台電 台區 R/S（22.8kV 專饋）</h3>
+            <p style="font-size:0.86rem;color:#334155;margin:0.4rem 0 0;">距離達 <strong>11.5 km</strong>、上限僅 <strong>20 MW</strong>、最快 <strong>116 年底（2027年底）</strong>始興建完成，且管路埋設需 <strong>3 年以上</strong>（必定違反決標起 2.5 年併網罰則！），加以臺西鄉中央路既有管線密布，存無法埋管之致命風險。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: 空間與搬石 -->
+      <div class="tab-panel" id="tab-sp-site">
+        <div class="svg-frame">
+          <div id="svg-site"></div>
+          <div class="svg-caption">
+            <span>圖 1｜重繪自官方附圖 1 &amp; 附圖 3：286-9 坵塊切分、WP1~WP4 堆石控制點與便橋瓶頸示意圖</span>
+            <a href="assets/svg/svg1-site-boulder-layout.svg" download class="btn btn-outline btn-sm">⬇ 下載高解析 SVG</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 3：法律・財務・技術全維度 DD 明細 -->
+    <section id="pillars" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">MECE 3-PILLAR DUE DILIGENCE｜全維度盡職調查拆解</div>
+          <h2 class="section-title">法律合規 ✕ 財務結構 ✕ 工程技術 逐條核查矩陣</h2>
+        </div>
+      </div>
+
+      <div class="tabs" data-tabgroup="pillars">
+        <button class="tab-btn active" data-tab="p-legal">⚖️ 法律與契約 DD（5 大重點）</button>
+        <button class="tab-btn" data-tab="p-financial">💰 財務與現金流 DD（4 大重點）</button>
+        <button class="tab-btn" data-tab="p-technical">⚙️ 技術與工程 DD（4 大重點）</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-p-legal"><div id="legalList" class="grid-2"></div></div>
+      <div class="tab-panel" id="tab-p-financial"><div id="financialList" class="grid-2"></div></div>
+      <div class="tab-panel" id="tab-p-technical"><div id="technicalList" class="grid-2"></div></div>
+    </section>
+
+    <!-- 區塊 4：互動式 20 年 DCF / IRR 壓力測試模擬器 -->
+    <section id="simulator" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">INTERACTIVE FINANCIAL STRESS TEST｜投資委員會定價工具</div>
+          <h2 class="section-title">20 年現金流互動試算器（即時測試容量、CPPA 電價、回饋金與併網方案對 IRR 影響）</h2>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" data-preset="s1">套用 S1 官方基準</button>
+          <button class="btn btn-gold btn-sm" data-preset="s3">套用 S3 高密優化 ★</button>
+          <button class="btn btn-outline btn-sm" data-preset="s4">套用 S4 自建 161kV</button>
+          <button class="btn btn-outline btn-sm" data-preset="s5">套用 S5 回饋 25% 壓力</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.15rem;">
+        <div class="sim-grid">
+          <div>
+            <h3 style="margin-bottom:0.85rem;">核心假設參數調整</h3>
+            <div class="range-row">
+              <label><span>裝置容量（MWp）</span><span class="mono" id="valMw">26.0 MWp</span></label>
+              <input type="range" id="inMw" min="20" max="28" step="0.5" value="26" />
+            </div>
+            <div class="range-row">
+              <label><span>企業 CPPA 轉供佔比（強制最低 30%）</span><span class="mono" id="valCppaRatio">100%</span></label>
+              <input type="range" id="inCppaRatio" min="30" max="100" step="10" value="100" />
+            </div>
+            <div class="range-row">
+              <label><span>企業 CPPA 簽約電價（NT$/kWh）</span><span class="mono" id="valCppaPrice">5.50 元</span></label>
+              <input type="range" id="inCppaPrice" min="4.5" max="6.2" step="0.1" value="5.5" />
+            </div>
+            <div class="range-row">
+              <label><span>第三階段競標回饋金比率（底價 20%）</span><span class="mono" id="valRebate">20.0%</span></label>
+              <input type="range" id="inRebate" min="20" max="30" step="0.5" value="20" />
+            </div>
+            <div class="range-row">
+              <label><span>併網與升壓站 CAPEX（NT$ 百萬）</span><span class="mono" id="valGrid">105 M（泰源22.8kV）</span></label>
+              <input type="range" id="inGrid" min="60" max="320" step="5" value="105" />
+            </div>
+            <div class="range-row">
+              <label><span>卵塊石搬運特殊成本（NT$ 百萬）</span><span class="mono" id="valRock">66 M</span></label>
+              <input type="range" id="inRock" min="50" max="90" step="2" value="66" />
+            </div>
+            <div class="range-row" style="margin-bottom:0;">
+              <label><span>租期屆滿後續租年數（選擇權：0~5 年）</span><span class="mono" id="valRenew">0 年（基本 20 年租期）</span></label>
+              <input type="range" id="inRenew" min="0" max="5" step="1" value="0" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:0.9rem;">
+            <div id="simVerdictBox" style="padding:1rem 1.15rem;border-radius:10px;background:#ECFDF5;border:2px solid #059669;">
+              <div style="font-size:0.78rem;font-weight:800;color:#065F46;">即時投資可行性判定</div>
+              <div id="simVerdictTitle" style="font-size:1.12rem;font-weight:900;color:#064E3B;margin-top:0.2rem;">條件達標（需搭配續租或壓低 CAPEX 以破 8%）</div>
+            </div>
+
+            <div class="grid-2" style="gap:0.75rem;">
+              <div class="card" style="padding:0.85rem;background:#F8FAFC;">
+                <div style="font-size:0.74rem;color:#64748B;">總投資額 CAPEX（含搬石+併網）</div>
+                <div class="mono" id="outCapex" style="font-size:1.25rem;font-weight:800;color:#0A1F44;">NT$ 12.50 億</div>
+                <div class="mono" id="outCapexKw" style="font-size:0.74rem;color:#64748B;">48,077 元/kWp</div>
+              </div>
+              <div class="card" style="padding:0.85rem;background:#F8FAFC;">
+                <div style="font-size:0.74rem;color:#64748B;">第 3 年滿載營收 / 政府三層抽成</div>
+                <div class="mono" id="outYr3Rev" style="font-size:1.25rem;font-weight:800;color:#0A1F44;">2.02 億 / 30.6%</div>
+                <div class="mono" id="outGovCut" style="font-size:0.74rem;color:#DC2626;">租金+海堤+回饋：6,160 萬/年</div>
+              </div>
+              <div class="card" style="padding:0.85rem;background:#EFF6FF;border-color:#BFDBFE;">
+                <div style="font-size:0.74rem;color:#1E40AF;">無槓桿 Project IRR</div>
+                <div class="mono" id="outPirr" style="font-size:1.42rem;font-weight:900;color:#1D4ED8;">+3.85%</div>
+                <div class="mono" id="outDscr" style="font-size:0.76rem;color:#1E40AF;">第 3 年 DSCR：1.64x</div>
+              </div>
+              <div class="card" style="padding:0.85rem;background:#ECFDF5;border-color:#A7F3D0;">
+                <div style="font-size:0.74rem;color:#065F46;">槓桿 Equity IRR（70% LTV / 2.8%）</div>
+                <div class="mono" id="outEirr" style="font-size:1.42rem;font-weight:900;color:#059669;">+6.77%</div>
+                <div class="mono" id="outRebateTotal" style="font-size:0.74rem;color:#047857;">累計回饋金：7.09 億</div>
+              </div>
+            </div>
+            <div style="font-size:0.76rem;color:#64748B;">
+              模型基準：115 年地面型 FIT 含 VPC 加成 3.7139 元/度、日照 1,420~1,450 kWh/kWp、年衰減 0.55%、EPC 4.15 萬/kWp、租金 CPI +2%/年、代輸費 0.15 元/度、營所稅 20%、貸款 15 年。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svg-frame">
+        <div id="svg-fin"></div>
+        <div class="svg-caption">
+          <span>圖 5｜五大情境 20 年 DCF 壓力測試與政府三層抽成比例圖（原創重繪向量圖）</span>
+          <a href="assets/svg/svg5-financial-irr-waterfall.svg" download class="btn btn-outline btn-sm">⬇ 下載高解析 SVG</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 5：四道決策關卡（Decision Gates） -->
+    <section id="gates" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">DECISION GOVERNANCE｜12/11 投資委員會 (IC) 一票否決關卡</div>
+          <h2 class="section-title">四道 Go / No-Go 決策關卡追蹤（支援即時更新狀態與佐證）</h2>
+        </div>
+      </div>
+      <div id="gatesGrid" class="grid-2"></div>
+    </section>
+
+    <!-- 區塊 6：16 天備標與行動方案追蹤矩陣 -->
+    <section id="actions" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">ACTION PLAN TRACKER｜115/12/17 截標衝刺與履約控管</div>
+          <h2 class="section-title">行動方案追蹤表（12 項關鍵任務・支援分類篩選與新增）</h2>
+        </div>
+        <button id="openAddActionBtn" class="btn btn-primary btn-sm">＋ 新增行動方案</button>
+      </div>
+
+      <div class="svg-frame" style="margin-bottom:1.15rem;">
+        <div id="svg-timeline"></div>
+        <div class="svg-caption">
+          <span>圖 6｜16 天極限備標甘特圖 × 決標後 36 個月履約違約紅線（原創重繪向量圖）</span>
+          <a href="assets/svg/svg6-sprint-and-penalty-timeline.svg" download class="btn btn-outline btn-sm">⬇ 下載高解析 SVG</a>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+        <div class="tabs" style="margin-bottom:0;" id="actionCatFilters">
+          <button class="tab-btn active" data-cat="ALL">全部</button>
+          <button class="tab-btn" data-cat="併網">併網</button>
+          <button class="tab-btn" data-cat="環評">環評</button>
+          <button class="tab-btn" data-cat="法律">法律</button>
+          <button class="tab-btn" data-cat="財務">財務</button>
+          <button class="tab-btn" data-cat="技術">技術</button>
+          <button class="tab-btn" data-cat="商務">商務</button>
+        </div>
+        <div id="actionSummaryStats" class="mono" style="font-size:0.82rem;color:#475569;font-weight:700;"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>編號</th>
+              <th>優先／類別</th>
+              <th>行動項目與執行要點</th>
+              <th>主責小組</th>
+              <th>期限</th>
+              <th>狀態（可切換）</th>
+            </tr>
+          </thead>
+          <tbody id="actionsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 區塊 7：團隊紀要與現勘筆記（Supabase 協作） -->
+    <section id="notes" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">TEAM COLLABORATION LOG｜團隊現地查核與會議紀要</div>
+          <h2 class="section-title">盡職調查協作紀要板（登入後即時寫入 Supabase 雲端）</h2>
+        </div>
+        <button id="openAddNoteBtn" class="btn btn-primary btn-sm">＋ 新增查核紀要</button>
+      </div>
+      <div id="notesGrid" class="grid-3"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff;">雲林離島式基礎產業園區新興區東二區 (新興段 286-9) 太陽光電招租案 DD 決策平台</strong><br />
+        官方資料來源：<a href="https://www.bip.gov.tw/News_Content/5489/167307" target="_blank" rel="noopener">經濟部產業園區管理局公告（115/11/17 經園營二字第1150108946A號）</a>｜
+        安全架構：GitHub Pages 純前端（Publishable Key）✕ Supabase PostgreSQL RLS 行級安全
+      </div>
+      <div class="mono" style="text-align:right;">
+        版本：v1.0（2026-12-01）<br />
+        <a href="supabase/schema.sql" target="_blank">檢視 RLS SQL 腳本</a> ・ <a href="briefings/m01-dd-executive-briefing.html">M01 簡報</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: 全域關鍵字檢索引擎 -->
+  <div id="searchModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>🔍 全域關鍵字檢索引擎（跨 14 頁簡報、法財技條文、關卡、行動與團隊紀要）</strong>
+        <button class="btn btn-ghost-dark btn-sm" data-close="searchModal">關閉 ESC</button>
+      </div>
+      <div class="modal-body">
+        <input id="globalSearchInput" type="search" class="search-input" placeholder="輸入關鍵字，例如：環評、白海豚、韋能、碩力、泰源、台西D/S、卵塊石、6600萬、便橋、回饋金、違約金..." />
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin:0.75rem 0 1rem;align-items:center;">
+          <span style="font-size:0.76rem;color:#64748B;font-weight:700;">熱門檢索：</span>
+          <button class="search-chip" data-kw="環評">環評</button>
+          <button class="search-chip" data-kw="韋能">韋能 / 碩力</button>
+          <button class="search-chip" data-kw="泰源">泰源升壓站</button>
+          <button class="search-chip" data-kw="台西D/S">台西 D/S</button>
+          <button class="search-chip" data-kw="卵塊石">卵塊石 6,600 萬</button>
+          <button class="search-chip" data-kw="便橋">施工便橋</button>
+          <button class="search-chip" data-kw="回饋金">回饋金 20%</button>
+          <button class="search-chip" data-kw="白海豚">中華白海豚</button>
+        </div>
+        <div id="searchResultCount" style="font-size:0.8rem;color:#475569;margin-bottom:0.65rem;font-weight:700;"></div>
+        <div id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Supabase Auth 團隊登入／註冊 -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <strong>🔐 團隊成員身分驗證（Supabase Auth + RLS）</strong>
+        <button class="btn btn-ghost-dark btn-sm" data-close="authModal">關閉 ✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="authLoggedInBox" style="display:none;">
+          <p style="font-size:0.9rem;">目前已登入帳號：<strong id="authUserEmail" class="mono"></strong></p>
+          <p style="font-size:0.82rem;color:#059669;">✓ 已通過 PostgreSQL RLS 驗證，所有關卡、行動、會議與紀要變更將即時寫入 Supabase 雲端資料庫。</p>
+          <button id="signOutBtn" class="btn btn-outline" style="width:100%;">登出帳號</button>
+        </div>
+        <form id="authForm">
+          <p style="font-size:0.83rem;color:#475569;margin-top:0;">本平台受 Supabase 行級安全（RLS）保護，登入後即可即時編輯四道關卡、勾選行動狀態、擴充新會議簡報與發布查核紀要。</p>
+          <div class="form-group">
+            <label>團隊 Email</label>
+            <input type="email" id="authEmail" class="form-control" required placeholder="name@company.com" />
+          </div>
+          <div class="form-group">
+            <label>密碼</label>
+            <input type="password" id="authPassword" class="form-control" required placeholder="至少 6 位字元" />
+          </div>
+          <div id="authMsg" style="font-size:0.82rem;margin-bottom:0.75rem;color:#DC2626;"></div>
+          <div style="display:flex;gap:0.6rem;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">登入同步</button>
+            <button type="button" id="signUpBtn" class="btn btn-outline" style="flex:1;">註冊新成員</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: 擴充新增會議簡報 -->
+  <div id="addMeetingModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <strong>＋ 擴充新增會議簡報卡位（寫入 Supabase / 本機工作區）</strong>
+        <button class="btn btn-ghost-dark btn-sm" data-close="addMeetingModal">關閉 ✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addMeetingForm">
+          <div class="grid-2" style="gap:0.75rem;">
+            <div class="form-group"><label>會議編號</label><input id="mCode" class="form-control mono" required placeholder="例如：M04" /></div>
+            <div class="form-group"><label>會議日期</label><input id="mDate" type="date" class="form-control" required value="2026-12-14" /></div>
+          </div>
+          <div class="form-group"><label>會議簡報標題</label><input id="mTitle" class="form-control" required placeholder="例如：封標前文件總檢與銀行保函確認會議" /></div>
+          <div class="grid-2" style="gap:0.75rem;">
+            <div class="form-group"><label>主講／主責小組</label><input id="mPresenter" class="form-control" required value="專案管理組" /></div>
+            <div class="form-group"><label>簡報連結（相對路徑或網址）</label><input id="mUrl" class="form-control mono" value="briefings/template-meeting.html?code=M04" /></div>
+          </div>
+          <div class="form-group"><label>核心議程摘要</label><textarea id="mSummary" class="form-control" rows="3" required placeholder="簡述本次簡報之決策目標與麥肯錫核心議題..."></textarea></div>
+          <div class="form-group"><label>檢索標籤（以逗號分隔）</label><input id="mTags" class="form-control" placeholder="例如：封標審查,保證金,保函" /></div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">儲存並新增至首頁簡報中心</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: 新增行動方案 -->
+  <div id="addActionModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <strong>＋ 新增盡職調查／備標行動方案</strong>
+        <button class="btn btn-ghost-dark btn-sm" data-close="addActionModal">關閉 ✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addActionForm">
+          <div class="grid-3" style="gap:0.65rem;">
+            <div class="form-group"><label>編號</label><input id="aCode" class="form-control mono" required placeholder="A13" /></div>
+            <div class="form-group"><label>類別</label>
+              <select id="aCat" class="form-control">
+                <option>併網</option><option>環評</option><option>法律</option><option>財務</option><option>技術</option><option>商務</option>
+              </select>
+            </div>
+            <div class="form-group"><label>優先級</label>
+              <select id="aPrio" class="form-control"><option>P0</option><option selected>P1</option><option>P2</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>行動標題</label><input id="aTitle" class="form-control" required placeholder="輸入具體可執行的行動事項..." /></div>
+          <div class="grid-2" style="gap:0.75rem;">
+            <div class="form-group"><label>主責小組／負責人</label><input id="aOwner" class="form-control" required value="專案團隊" /></div>
+            <div class="form-group"><label>預計完成日</label><input id="aDue" type="date" class="form-control" required value="2026-12-10" /></div>
+          </div>
+          <div class="form-group"><label>執行細節與交付物</label><textarea id="aDesc" class="form-control" rows="3"></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">新增行動項目</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: 新增團隊查核紀要 -->
+  <div id="addNoteModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <strong>＋ 新增團隊現地查核／會議紀要</strong>
+        <button class="btn btn-ghost-dark btn-sm" data-close="addNoteModal">關閉 ✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addNoteForm">
+          <div class="grid-3" style="gap:0.65rem;">
+            <div class="form-group"><label>對應會議</label><input id="nMeeting" class="form-control mono" value="M01" /></div>
+            <div class="form-group"><label>類別</label>
+              <select id="nCat" class="form-control">
+                <option>環評</option><option>併網</option><option>法律</option><option>財務</option><option>技術</option><option>商務</option><option>綜合筆記</option>
+              </select>
+            </div>
+            <div class="form-group"><label>撰寫人</label><input id="nAuthor" class="form-control" required value="團隊成員" /></div>
+          </div>
+          <div class="form-group"><label>紀要標題</label><input id="nTitle" class="form-control" required placeholder="例如：12/03 現場會勘便橋承載與窪地紀錄" /></div>
+          <div class="form-group"><label>詳細內容與數據佐證</label><textarea id="nContent" class="form-control" rows="4" required></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">發布紀要</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/svgs.js"></script>
+  <script src="assets/js/dd-data.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
